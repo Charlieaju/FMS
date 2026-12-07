@@ -92,6 +92,10 @@
         <i data-lucide="wrench" class="w-4 h-4"></i>
         <span>빌트인·리모컨·민원Q&A</span>
       </button>
+      <button type="button" data-section="diagnosis" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="stethoscope" class="w-4 h-4"></i>
+        <span>고장진단·설비도감</span>
+      </button>
       <button type="button" data-section="duty" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
         <i data-lucide="shield-alert" class="w-4 h-4"></i>
         <span>당직 근무·긴급대응</span>
@@ -521,6 +525,61 @@
             </ul>
           </div>
         </div>
+        <!-- Field Defect/Complaint Report Generator -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">하자·민원 현장 작업 기록지 생성기</h3>
+              <p class="text-xs text-slate-500">현장 관찰·에러코드·조치사항을 입력해 COTIS·업무시스템 등록용 보고문으로 정리합니다.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" id="make-report-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">기록 정리</button>
+              <button type="button" id="copy-report-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">건물명·주소</label>
+              <input id="rep-building" type="text" placeholder="예: 구운동 514-10 카카오하임" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">동·호수 / 공용부</label>
+              <input id="rep-unit" type="text" placeholder="예: 302호 / 옥상 / 공동현관" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">접수 일시</label>
+              <input id="rep-date" type="datetime-local" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" />
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">하자 유형</label>
+              <select id="rep-kind" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                <option>누수</option><option>결로·곰팡이</option><option>전기</option><option>보일러·난방</option>
+                <option>인터폰·출입통제</option><option>콘센트</option><option>배수·악취</option><option>창호·도어락</option><option>기타</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">입주민 설명·증상</label>
+              <textarea id="rep-symptom" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" placeholder="민원인 전달 내용"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">현장 관찰·측정·사진번호</label>
+              <textarea id="rep-observe" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm" placeholder="에러코드, 온도, 누수 범위, 사진 파일명 등"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">안전조치·임시조치</label>
+              <textarea id="rep-action" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-600 mb-1">보고·업체 접수·후속 일정</label>
+              <textarea id="rep-follow" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+            </div>
+          </div>
+          <textarea id="rep-output" rows="6" placeholder="[기록 정리] 버튼을 누르면 복사 가능한 보고서가 생성됩니다." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-700"></textarea>
+        </div>
       </section>
 
       <!-- SECTION 4: MOVE IN / MOVE OUT / METERING -->
@@ -534,6 +593,7 @@
               <div class="flex gap-2">
                 <button type="button" data-cl-tab="movein" class="cl-tab-btn tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition">입주 점검</button>
                 <button type="button" data-cl-tab="moveout" class="cl-tab-btn tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">퇴거 점검</button>
+                <button type="button" data-cl-tab="common" class="cl-tab-btn tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">공용부·외부</button>
               </div>
               <button id="reset-cl-btn" type="button" class="text-xs text-slate-500 hover:text-rose-600 underline">초기화</button>
             </div>
@@ -752,6 +812,150 @@
         </div>
       </section>
 
+      <!-- SECTION 6.5: TRIAGE & EQUIPMENT ENCYCLOPEDIA -->
+      <section id="sec-diagnosis" class="app-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">증상별 1차 고장 진단 & 설비 도감</h2>
+            <p class="text-sm text-slate-500">초보자 현장 안내 + 전문 기술 점검 포인트 (분전반 내부·가스·연소부·승강기·소방시설 임의 분해 금지)</p>
+          </div>
+        </div>
+
+        <!-- 5-Step Field Principle -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">현장 업무 5단계</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 block mb-0.5">1. 안전 확인</strong>가스·전기·화재·낙하·침수 위험 우선 확인</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 block mb-0.5">2. 증상 분류</strong>세대 단독 vs 공용부·인접 세대 구분</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 block mb-0.5">3. 관찰·기록</strong>사진, 위치, 시각, 에러코드, 계기 표시</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 block mb-0.5">4. 제한적 조치</strong>사용설명서 범위 및 피해 확산 방지까지</div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-slate-900 block mb-0.5">5. 보고·확인</strong>LH·관리책임자 보고, 업체 접수 및 완료 확인</div>
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+            <strong>업무 범위 주의:</strong> LH 계약·업무지침, 건물 도면, 제조사 설명서, 법정점검 기준이 우선합니다. 분전반 내부·가스계통·보일러 연소부·승강기·소방시설 분해 및 조정은 반드시 자격 전문업체에 의뢰하세요.
+          </div>
+        </div>
+
+        <!-- Interactive Symptom Triage -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-800">증상별 1차 고장 진단기</h3>
+          <select id="triage-symptom" class="w-full sm:max-w-md px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="">증상을 선택하세요</option>
+            <option value="heat">난방이 안 됨 / 방 하나만 차가움</option>
+            <option value="hot">온수만 안 나옴</option>
+            <option value="leak">천장·벽·바닥 누수</option>
+            <option value="power">정전 / 차단기 내려감</option>
+            <option value="phone">인터폰 호출·통화·문열림 불량</option>
+            <option value="outlet">대기전력 콘센트 작동 불량</option>
+            <option value="drain">배수 지연·악취·역류</option>
+            <option value="mold">결로·곰팡이</option>
+          </select>
+          <div id="triage-result" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+            증상을 선택하면 <strong>안전 확인 → 관찰 항목 → 원인 후보 → 조치·보고</strong> 순서가 표시됩니다.
+          </div>
+        </div>
+
+        <!-- Equipment Encyclopedia (6 Systems with SVG Diagrams) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-base font-bold text-slate-800">다세대주택 주요 설비 도감 (원리 도식 · 전문 진단 포인트)</h3>
+
+          <details open class="border border-slate-200 rounded-xl p-4 bg-white">
+            <summary class="font-bold text-slate-900 cursor-pointer text-sm">① 비디오폰·인터폰</summary>
+            <div class="mt-3 space-y-3 text-xs sm:text-sm text-slate-700">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                <svg viewBox="0 0 620 200" class="max-w-full h-auto mx-auto" role="img" aria-label="인터폰 구성도">
+                  <rect x="18" y="25" width="150" height="150" rx="12" fill="#e2edf6" stroke="#286b9a" stroke-width="2"/><rect x="42" y="43" width="102" height="52" rx="5" fill="#a9c8df" stroke="#286b9a"/><circle cx="93" cy="116" r="11" fill="#fff" stroke="#286b9a"/><rect x="52" y="138" width="82" height="22" rx="5" fill="#fff" stroke="#286b9a"/><text x="93" y="17" text-anchor="middle" font-size="13" fill="#173b5e">세대기</text><text x="93" y="74" text-anchor="middle" font-size="11" fill="#173b5e">화면</text><text x="93" y="120" text-anchor="middle" font-size="9">통화</text><text x="93" y="153" text-anchor="middle" font-size="10">문열림</text>
+                  <path d="M180 100 H265" stroke="#286b9a" stroke-width="3"/><path d="M255 91 L267 100 L255 109" fill="none" stroke="#286b9a" stroke-width="3"/>
+                  <rect x="280" y="38" width="140" height="120" rx="10" fill="#f9f0dc" stroke="#b48735" stroke-width="2"/><circle cx="350" cy="70" r="13" fill="#fff" stroke="#b48735"/><rect x="318" y="98" width="64" height="32" rx="5" fill="#fff" stroke="#b48735"/><text x="350" y="27" text-anchor="middle" font-size="13" fill="#173b5e">공동현관기</text><text x="350" y="74" text-anchor="middle" font-size="9">카메라</text><text x="350" y="118" text-anchor="middle" font-size="10">호출·키패드</text>
+                  <path d="M432 100 H500" stroke="#286b9a" stroke-width="3"/>
+                  <rect x="510" y="52" width="95" height="92" rx="8" fill="#e7f4ea" stroke="#34845b" stroke-width="2"/><text x="557" y="92" text-anchor="middle" font-size="13" fill="#173b5e">현관문</text><text x="557" y="114" text-anchor="middle" font-size="11" fill="#173b5e">전기정</text>
+                  <text x="310" y="190" text-anchor="middle" font-size="11" fill="#607080">호출 → 세대 통화 → 방문자 확인 → 문열림 신호</text>
+                </svg>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border border-slate-200">
+                  <thead class="bg-slate-50"><tr><th class="p-2 border">증상</th><th class="p-2 border">가능 원인</th><th class="p-2 border">확인·인계 포인트</th></tr></thead>
+                  <tbody>
+                    <tr><td class="p-2 border font-medium">화면·전원 꺼짐</td><td class="p-2 border">세대기 전원, 전원공급장치, 통신선</td><td class="p-2 border">타 세대 정상 여부, 전원표시, 모델명 기록</td></tr>
+                    <tr><td class="p-2 border font-medium">호출 안 됨</td><td class="p-2 border">공동현관기 설정, 세대번호, 통신선</td><td class="p-2 border">특정 세대 vs 전체 세대 범위 구분</td></tr>
+                    <tr><td class="p-2 border font-medium">음성 한쪽만</td><td class="p-2 border">마이크·스피커·배선</td><td class="p-2 border">양방향 각각 시험, 배선 분해 금지</td></tr>
+                    <tr><td class="p-2 border font-medium">문열림 안 됨</td><td class="p-2 border">전기정·릴레이·잠금장치</td><td class="p-2 border">호출/통화 정상 여부 구분, 출입통제 업체 호출</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="border border-slate-200 rounded-xl p-4 bg-white">
+            <summary class="font-bold text-slate-900 cursor-pointer text-sm">② 대기전력 차단 콘센트</summary>
+            <div class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                <svg viewBox="0 0 620 165" class="max-w-full h-auto mx-auto" role="img" aria-label="대기전력 콘센트 개념도">
+                  <rect x="35" y="22" width="160" height="115" rx="12" fill="#e7eef5" stroke="#286b9a" stroke-width="2"/><circle cx="92" cy="72" r="11" fill="white" stroke="#286b9a" stroke-width="2"/><circle cx="137" cy="72" r="11" fill="white" stroke="#286b9a" stroke-width="2"/><rect x="85" y="98" width="60" height="20" rx="5" fill="#fff" stroke="#286b9a"/><text x="115" y="14" text-anchor="middle" font-size="13" fill="#173b5e">차단 콘센트</text><text x="115" y="112" text-anchor="middle" font-size="9">상태 버튼</text>
+                  <path d="M205 80 H285" stroke="#286b9a" stroke-width="3"/><path d="M275 71 L287 80 L275 89" fill="none" stroke="#286b9a" stroke-width="3"/>
+                  <rect x="300" y="32" width="115" height="90" rx="9" fill="#fff3df" stroke="#b48735" stroke-width="2"/><text x="357" y="70" text-anchor="middle" font-size="13" fill="#173b5e">전력 감지</text><text x="357" y="92" text-anchor="middle" font-size="11" fill="#173b5e">제어 회로</text>
+                  <path d="M425 80 H485" stroke="#286b9a" stroke-width="3"/>
+                  <rect x="495" y="32" width="105" height="90" rx="9" fill="#e7f4ea" stroke="#34845b" stroke-width="2"/><text x="547" y="70" text-anchor="middle" font-size="13" fill="#173b5e">연결 기기</text><text x="547" y="92" text-anchor="middle" font-size="11" fill="#173b5e">TV 등</text>
+                  <text x="310" y="155" text-anchor="middle" font-size="11" fill="#607080">공유기·셋톱박스·냉장고 등 상시 전원 기기는 차단 대상에서 제외</text>
+                </svg>
+              </div>
+              <p>• 앞면 전원·대기·차단 표시와 제품명, 정격부하 확인 / 플러그 변색·탄 냄새·열변형 시 사용 중단 후 전기 자격자 의뢰.</p>
+            </div>
+          </details>
+
+          <details class="border border-slate-200 rounded-xl p-4 bg-white">
+            <summary class="font-bold text-slate-900 cursor-pointer text-sm">③ 난방 분배기</summary>
+            <div class="mt-3 space-y-3 text-xs sm:text-sm text-slate-700">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                <svg viewBox="0 0 620 220" class="max-w-full h-auto mx-auto" role="img" aria-label="난방 분배기 구성도">
+                  <rect x="22" y="30" width="575" height="160" rx="10" fill="#fff" stroke="#9aaaba" stroke-width="2"/><text x="310" y="20" text-anchor="middle" font-size="13" fill="#173b5e">분배기함 내부의 일반적 구성</text>
+                  <path d="M55 78 H560" stroke="#c84e38" stroke-width="9" stroke-linecap="round"/><path d="M55 145 H560" stroke="#2878b8" stroke-width="9" stroke-linecap="round"/>
+                  <text x="65" y="60" font-size="11" fill="#a33b2b">공급 헤더 (따뜻한 물)</text><text x="65" y="172" font-size="11" fill="#246b9e">환수 헤더 (돌아오는 물)</text>
+                  <g stroke="#a65c36" stroke-width="4" fill="none"><path d="M150 78 V105 Q150 120 165 120 H185 Q200 120 200 135 V145"/><path d="M275 78 V105 Q275 120 290 120 H310 Q325 120 325 135 V145"/><path d="M400 78 V105 Q400 120 415 120 H435 Q450 120 450 135 V145"/></g>
+                  <g fill="#fff" stroke="#173b5e" stroke-width="2"><circle cx="150" cy="78" r="8"/><circle cx="275" cy="78" r="8"/><circle cx="400" cy="78" r="8"/></g>
+                  <g fill="#173b5e" font-size="11"><text x="150" y="45" text-anchor="middle">1번방</text><text x="275" y="45" text-anchor="middle">2번방</text><text x="400" y="45" text-anchor="middle">거실</text><text x="520" y="110" text-anchor="middle">회로별 밸브</text></g>
+                </svg>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border border-slate-200">
+                  <thead class="bg-slate-50"><tr><th class="p-2 border">증상</th><th class="p-2 border">의심 원인</th><th class="p-2 border">기록·전문 조치</th></tr></thead>
+                  <tbody>
+                    <tr><td class="p-2 border font-medium">한 방만 차가움</td><td class="p-2 border">밸브 닫힘/고착, 구동기, 공기참, 막힘</td><td class="p-2 border">회로 라벨·구동기 표시·공급/환수 온도 비교 의뢰</td></tr>
+                    <tr><td class="p-2 border font-medium">전체 난방 불량</td><td class="p-2 border">보일러 정지, 조절기 설정, 순환펌프·전원</td><td class="p-2 border">보일러 에러코드·조절기 모드 기록</td></tr>
+                    <tr><td class="p-2 border font-medium">분배기 누수</td><td class="p-2 border">밸브 패킹, 연결부, 헤더 부식</td><td class="p-2 border">누수 위치 촬영, 밸브 임의조작 금지</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="border border-slate-200 rounded-xl p-4 bg-white">
+            <summary class="font-bold text-slate-900 cursor-pointer text-sm">④ 가스보일러·실내 온도조절기</summary>
+            <div class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                <svg viewBox="0 0 620 175" class="max-w-full h-auto mx-auto" role="img" aria-label="보일러 난방 계통 개념도">
+                  <rect x="30" y="25" width="130" height="115" rx="10" fill="#e9eff5" stroke="#286b9a" stroke-width="2"/><text x="95" y="75" text-anchor="middle" font-size="14" fill="#173b5e">보일러</text><text x="95" y="98" text-anchor="middle" font-size="11" fill="#173b5e">열원·순환</text>
+                  <path d="M160 60 H270" stroke="#c84e38" stroke-width="5"/><path d="M160 110 H270" stroke="#2878b8" stroke-width="5"/>
+                  <rect x="280" y="30" width="130" height="105" rx="9" fill="#fff3df" stroke="#b48735" stroke-width="2"/><text x="345" y="72" text-anchor="middle" font-size="13" fill="#173b5e">난방 분배기</text><text x="345" y="94" text-anchor="middle" font-size="11" fill="#173b5e">방별 회로</text>
+                  <path d="M410 60 H500 M410 110 H500" stroke="#9a7044" stroke-width="4"/>
+                  <rect x="500" y="38" width="90" height="90" rx="8" fill="#e7f4ea" stroke="#34845b" stroke-width="2"/><text x="545" y="78" text-anchor="middle" font-size="13" fill="#173b5e">바닥난방</text><text x="545" y="98" text-anchor="middle" font-size="11" fill="#173b5e">각 방</text>
+                  <text x="310" y="162" text-anchor="middle" font-size="11" fill="#607080">반복 리셋·연소부 청소·가스밸브 조정·커버 분해 금지</text>
+                </svg>
+              </div>
+              <p>• 조절기 화면·난방/온수 모드·에러코드 사진 기록 및 배기통 이탈 확인. 가스 냄새·CO 경보기 작동 시 스위치 조작 금지 및 즉시 대피(119 신고).</p>
+            </div>
+          </details>
+
+          <details class="border border-slate-200 rounded-xl p-4 bg-white">
+            <summary class="font-bold text-slate-900 cursor-pointer text-sm">⑤ 분전반·누전차단기 & ⑥ 수전·트랩·배수구</summary>
+            <div class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700">
+              <p><strong>분전반:</strong> 내부 배선 접촉 금지, 외부에서 차단기 위치·회로명·손잡이 상태만 확인. 한 회로 정전 시 사용 기기 기록(반복 투입 금지), 열·탄 냄새 시 접근 금지 및 전기 전문업체 호출.</p>
+              <p><strong>수전·트랩·배수구:</strong> 수전 누수는 손잡이/토수구/하부 연결부 위치 촬영. 여러 세대 동시 배수불량은 공용 수직관 문제로 전문 배관업체 의뢰. <span class="text-rose-700 font-semibold">※ 배수 세정제와 락스·산성세제 혼합 절대 금지.</span></p>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <!-- SECTION 7: DUTY MANUAL -->
       <section id="sec-duty" class="app-section hidden space-y-6">
         <h2 class="text-xl font-bold text-slate-900">당직 근무 및 긴급대응 매뉴얼</h2>
@@ -793,6 +997,38 @@
               <li class="text-xs"><strong>열람/개방 문의:</strong> 주소 재확인 안내 → 미개방 시 출근일 확인 연락, 해당팀 문자통보 및 시설팀장 보고</li>
               <li class="text-xs"><strong>통화녹음 확인:</strong> 공용폰 최근기록 → 우측상단(⁝) → 설정 → 통화 녹음 → 녹음한 통화</li>
             </ul>
+          </div>
+        </div>
+        <!-- 4 Emergency Protocols & 8 Reporting Items -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-800">4대 비상상황 현장 대응</h3>
+            <div class="p-3 bg-rose-50 border-l-4 border-rose-600 rounded-r-xl text-xs text-rose-900">
+              <strong>가스 냄새·CO 의심:</strong> 불꽃·전기스위치·플러그 조작 금지 → 즉시 외부 대피 → 외부에서 119 및 가스공급사 신고 → 안전확인 전 재진입·보일러 재가동 금지
+            </div>
+            <div class="p-3 bg-rose-50 border-l-4 border-rose-600 rounded-r-xl text-xs text-rose-900">
+              <strong>화재·연기:</strong> 대피 및 119 신고, 엘리베이터 사용 금지, 연기 반대 방향 피난로 이용 (초기 소화는 퇴로 확보 시에만)
+            </div>
+            <div class="p-3 bg-rose-50 border-l-4 border-rose-600 rounded-r-xl text-xs text-rose-900">
+              <strong>감전·전기 화재:</strong> 감전자 맨손 접촉 금지, 안전 차단 불가 시 접근 금지 → 119 및 전기 전문업체 인계
+            </div>
+            <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl text-xs text-amber-900">
+              <strong>침수·누수:</strong> 전기설비 침수 구역 출입 금지, 대피 판단, 안전 확보 시 책임자 지시에 따라 밸브 차단
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-800">비상/하자 보고 시 전달할 8가지</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>건물명 · 주소 · 동호수</li>
+              <li>발생 시각 · 발견자</li>
+              <li>하자 위치 · 범위</li>
+              <li>세대 단독 / 복수 세대 / 공용부 여부</li>
+              <li>현재 피해 · 안전 위험</li>
+              <li>사진 · 영상 · 에러코드</li>
+              <li>실시한 임시조치와 조치자</li>
+              <li>업체 접수번호 · 방문예정 · 후속 일정</li>
+            </ol>
           </div>
         </div>
       </section>
@@ -930,6 +1166,15 @@
         '세대점검표(3곳) + 개인정보동의서 서명 날인 (주말/공휴일은 사전 날인 필수)',
         '복사기 스캔(서팀) 후 바탕화면(퇴거등록) 폴더 저장',
         'COTIS 신퇴거세대 접수처리 (15년 이상은 건축만 그린리모델링 3건 분리)'
+      ],
+      common: [
+        '공동현관 인터폰 · 출입통제 · 도어클로저 작동 상태',
+        '계단 · 복도 조명 및 비상구 통행 장애물(적치물) 여부',
+        '옥상 방수층 · 배수구 · 우수관 막힘 및 누수 흔적',
+        '외벽 균열 · 창호 코킹 · 빗물 유입 흔적',
+        '지하 · 주차장 배수 · 집수정 주변 이상 유무',
+        '소화기 · 소화전 · 유도등 외관 및 접근성',
+        '전기실 · 기계실 누수 · 이상음 · 잠금 상태'
       ]
     };
 
@@ -1139,7 +1384,10 @@
       { sec: 'seasonal', title: '겨울철 퇴수·충수·최소난방(12℃) & 공가점검', desc: '개별수도 퇴수, 공용수도 최소난방, 월2회 공가점검 5단계' },
       { sec: 'complaints', title: '빌트인 에어컨/세탁기 수리 및 제출서류', desc: '사업자등록증 135-82-14276, 명함/견적/전후사진/계좌/사업자' },
       { sec: 'complaints', title: '오피스텔 리모컨 및 개별/지역난방 보일러', desc: 'FCU, 열교환기, 빨래건조대, 콜센터 1670-8572' },
-      { sec: 'duty', title: '당직 보고 문자 & 착신전환(U+모바일매니저)', desc: '10분전 010-3821-8331 문자보고, 공용폰 OFF 금지, 김남기 대리 확인' }
+      { sec: 'duty', title: '당직 보고 문자 & 착신전환(U+모바일매니저)', desc: '10분전 010-3821-8331 문자보고, 공용폰 OFF 금지, 김남기 대리 확인' },
+      { sec: 'diagnosis', title: '증상별 1차 고장 진단 & 설비 도감', desc: '인터폰, 대기전력 콘센트, 난방 분배기, 가스보일러, 분전반, 수전·트랩, 결로·곰팡이' },
+      { sec: 'cotis', title: '하자·민원 현장 작업 기록지 생성기', desc: '건물/동호수/에러코드/조치사항 정리 및 복사' },
+      { sec: 'duty', title: '4대 비상상황 대응 & 보고 8원칙', desc: '가스냄새·화재·감전·침수 대응 및 보고 전달 8가지' }
     ];
 
     function runGlobalSearch(q) {
@@ -1615,6 +1863,47 @@
           btn.classList.add('active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
           renderBuildingsTable();
         });
+      });
+
+      // Symptom Triage Logic
+      const triageData = {
+        heat: ['안전: 가스 냄새·CO 경보기·누수·배기통 이탈이 있으면 즉시 대피/신고합니다.', '확인: 난방 모드, 설정온도, 보일러 전원·에러코드, 다른 방 난방 여부를 봅니다.', '원인 후보: 조절기 설정, 보일러 정지, 해당 방 분배기 회로·구동기, 공기참·막힘 등입니다.', '조치: 사용설명서 기본 확인만 시행하고 에러코드·차가운 방·분배기 사진을 기록해 서비스업체에 전달합니다. 밸브 임의조정·보일러 분해 금지.'],
+        hot: ['안전: 가스 냄새·CO 경보기·배기 이상이면 즉시 대피/신고합니다.', '확인: 난방은 되는지, 모든 수전에서 온수가 안 나오는지, 보일러 에러코드를 확인합니다.', '원인 후보: 온수 모드·유량·수전 혼합밸브·보일러 온수센서 또는 열교환 계통입니다.', '조치: 여러 수전에서 비교하고 에러코드·발생 시점을 기록합니다. 가스·연소부·보일러 내부는 서비스센터에 의뢰합니다.'],
+        leak: ['안전: 물이 전기설비에 닿았으면 접근 금지, 천장 처짐은 출입 통제합니다.', '확인: 물방울 위치, 젖은 범위, 강우와의 관계, 상층 세대·인접 배관을 기록합니다.', '원인 후보: 급수·배수·난방배관, 방수층, 창호·외벽, 상층 세대 누수입니다.', '조치: 사진·영상 확보, 피해 확산 방지, 책임자 보고. 밸브 위치·용도가 확실하고 안전할 때만 승인된 차단 절차를 따릅니다.'],
+        power: ['안전: 탄 냄새·연기·스파크·열이 있으면 접근·조작하지 말고 대피 및 119/전기업체 연락.', '확인: 세대 전체/일부, 이웃 세대/공용부 정전 여부, 차단기 외부 손잡이와 회로명만 확인합니다.', '원인 후보: 과부하, 누전, 특정 기기 고장, 공급 정전입니다.', '조치: 발생 직전 사용기기와 시간 기록. 차단기 반복 투입·분전반 내부 작업 금지, 전기 담당자에게 인계합니다.'],
+        phone: ['안전: 출입통제 불량은 보안 문제이므로 공동현관 상태를 책임자에게 즉시 알립니다.', '확인: 화면·호출벨·양방향 통화·문열림 기능을 각각 나눠 시험합니다. 한 세대만인지 전체인지 비교합니다.', '원인 후보: 세대기 전원, 통신선, 공동현관기 설정, 전기정·릴레이 문제입니다.', '조치: 모델명·세대번호·불량 기능을 기록하고 인터폰/출입통제 업체에 접수합니다. 단자·전원부 분해 금지.'],
+        outlet: ['안전: 과열·변색·탄 냄새가 있으면 사용 중단, 안전한 경우 연결 기기를 분리하고 전기 담당자 호출.', '확인: 수동형/자동형 여부, 버튼·표시등 상태, 연결 기기와 정격표시를 확인합니다.', '원인 후보: 제품 설정, 마스터 부하 감지, 연결 기기 문제, 콘센트 접촉 불량입니다.', '조치: 모델명·정격·LED 상태를 기록합니다. 콘센트 분해·교체·활선 측정은 전기 전문인력에게 맡깁니다.'],
+        drain: ['안전: 오수 역류 시 접촉을 피하고 물 사용을 중단하도록 안내합니다.', '확인: 변기·싱크대·세면대·바닥배수구 중 위치, 여러 곳 동시 발생 여부, 아래층 피해를 확인합니다.', '원인 후보: 트랩 이물질, 세대 배수관 막힘, 공용 수직관 문제입니다.', '조치: 안전한 외부 관찰과 사진 기록까지만. 약품 혼합 금지, 공용관·맨홀 작업은 전문업체에 의뢰합니다.'],
+        mold: ['안전: 곰팡이 제거제를 다른 세정제와 혼합하지 않습니다. 넓은 오염은 전문업체 판단을 받습니다.', '확인: 창호·외벽 모서리·가구 뒤 위치, 면적, 실내 습도·환기·강우 이력을 기록합니다.', '원인 후보: 표면 결로, 열교·단열 결손, 외벽·창호 누수입니다.', '조치: 환기·가구 이격 안내와 함께 누수 여부를 조사합니다. 원인 확인 없이 도배만 재시공하지 않도록 보고합니다.']
+      };
+      document.getElementById('triage-symptom').addEventListener('change', e => {
+        const k = e.target.value;
+        const el = document.getElementById('triage-result');
+        if (!k || !triageData[k]) {
+          el.innerHTML = '증상을 선택하면 <strong>안전 확인 → 관찰 항목 → 원인 후보 → 조치·보고</strong> 순서가 표시됩니다.';
+          return;
+        }
+        el.innerHTML = '<div class="font-bold text-slate-900 mb-2">현장 조치 순서</div>' + triageData[k].map((x, i) => {
+          const parts = x.split(':');
+          return `<p class="mb-1.5 text-xs sm:text-sm"><strong>${i + 1}. ${parts[0]}</strong>:${parts.slice(1).join(':')}</p>`;
+        }).join('');
+      });
+
+      // Field Defect/Complaint Report Generator
+      function buildFieldReport() {
+        const v = id => (document.getElementById(id).value || '').trim();
+        const text = `[LH 매입임대 시설 하자·민원 기록]\n건물/주소: ${v('rep-building')}\n동·호수/공용부: ${v('rep-unit')}\n접수일시: ${v('rep-date')}\n유형: ${v('rep-kind')}\n입주민 설명/증상:\n${v('rep-symptom')}\n현장 관찰/측정/사진번호:\n${v('rep-observe')}\n안전·임시조치:\n${v('rep-action')}\n보고·업체 접수·후속 일정:\n${v('rep-follow')}`;
+        document.getElementById('rep-output').value = text;
+        return text;
+      }
+      document.getElementById('make-report-btn').addEventListener('click', () => {
+        buildFieldReport();
+        showToast('작업 기록이 정리되었습니다.');
+      });
+      document.getElementById('copy-report-btn').addEventListener('click', () => {
+        const out = document.getElementById('rep-output');
+        const txt = out.value.trim() ? out.value : buildFieldReport();
+        copyText(txt, '작업 기록');
       });
 
       // Charts (Updated to 2026.11.25)
