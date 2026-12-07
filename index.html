@@ -129,6 +129,10 @@
             <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
             서팀 공용폰
           </button>
+          <button type="button" id="top-chatbot-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white transition shadow-sm">
+            <i data-lucide="bot" class="w-3.5 h-3.5 text-sky-400"></i>
+            업무 챗봇
+          </button>
         </div>
       </div>
       <!-- Global Search Results Dropdown -->
@@ -291,6 +295,49 @@
                 <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">서수원자이</td><td class="px-5 py-3 text-slate-500">아파트 (4)</td><td class="px-5 py-3">-</td><td class="px-5 py-3 text-slate-400">미기재</td></tr>
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- Guun-dong Passcodes Ledger (30 buildings) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                  <i data-lucide="building-2" class="w-4 h-4 text-sky-600"></i>
+                  구운동 주택별 공동현관 · 공가세대 비밀번호 관리대장 (30개소)
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">총 관리 30개소 · 공동비번 20개소 · 수동/열쇠 10개소 · 승강기 10개소 (보안 전용)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="passcode-search" type="text" placeholder="지번·건물명·도로명 검색 (예: 514-10, 카카오)..." class="sm:w-64 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-pc-filter="all" class="pc-filter-btn tab-btn active px-2.5 py-1 rounded-lg text-xs font-semibold">전체 (30)</button>
+              <button type="button" data-pc-filter="auto" class="pc-filter-btn tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">공동비번 등록 (20)</button>
+              <button type="button" data-pc-filter="manual" class="pc-filter-btn tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">수동/열쇠 (10)</button>
+              <button type="button" data-pc-filter="elevator" class="pc-filter-btn tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">승강기 ○ (10)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-96 overflow-y-auto custom-scroll">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs sticky top-0 z-10 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-2.5">연번</th>
+                  <th class="px-4 py-2.5">지번</th>
+                  <th class="px-4 py-2.5">건물명 / 도로명주소</th>
+                  <th class="px-4 py-2.5">세대수</th>
+                  <th class="px-4 py-2.5">공동현관 비번</th>
+                  <th class="px-4 py-2.5">공가세대 비번</th>
+                  <th class="px-4 py-2.5 text-center">승강기</th>
+                </tr>
+              </thead>
+              <tbody id="passcode-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 bg-amber-50 border-t border-amber-200 text-xs text-amber-900 space-y-0.5">
+            <div><strong>[관리 수칙 및 보안 유의사항]</strong> ① 시설관리 및 입·퇴거 점검업무 전용 보안 자료입니다. ② 공가세대 비번 <code class="bg-white px-1 rounded">0815*</code> 입력 후 점검 완료 시 출입문 잠금 상태를 반드시 재확인하세요. ③ 외부인 유출 금지, 변경 시 지사 시설담당자 즉시 보고.</div>
           </div>
         </div>
 
@@ -697,13 +744,94 @@
     </div>
   </main>
 
+  <!-- Floating Chatbot Trigger -->
+  <button id="chatbot-fab" type="button" class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-sky-600 text-white shadow-xl transition-all duration-200 border border-slate-700" aria-label="LH 업무 챗봇 열기">
+    <i data-lucide="message-square-code" class="w-5 h-5 text-sky-400"></i>
+    <span class="text-xs sm:text-sm font-semibold">비번·업무 챗봇</span>
+  </button>
+
+  <!-- Chatbot Drawer / Modal -->
+  <div id="chatbot-panel" class="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col hidden overflow-hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">
+          <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight">LH 시설관리 AI 도우미</div>
+          <div class="text-[11px] text-slate-400">지번 비번 · COTIS · 매뉴얼 즉시 응답</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="chatbot-clear-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="대화 초기화">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+        <button id="chatbot-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800" title="닫기">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="chatbot-messages" class="flex-1 p-3.5 space-y-3 overflow-y-auto custom-scroll bg-slate-50 min-h-[260px] max-h-[420px]"></div>
+
+    <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto custom-scroll">
+      <button type="button" data-chat-q="514-10 비번" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">514-10 비번</button>
+      <button type="button" data-chat-q="950-6" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">950-6 비번</button>
+      <button type="button" data-chat-q="139-19" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">139-19</button>
+      <button type="button" data-chat-q="로얄3차 연락처" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">로얄3차</button>
+      <button type="button" data-chat-q="충수 COTIS" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">충수 COTIS</button>
+      <button type="button" data-chat-q="당직 보고" class="chat-chip shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-800 text-[11px] font-medium transition">당직 보고</button>
+    </div>
+
+    <form id="chatbot-form" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+      <input id="chatbot-input" type="text" placeholder="지번(예: 514-10) 또는 업무 질문 입력..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" autocomplete="off" />
+      <button type="submit" class="p-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white transition shrink-0" aria-label="전송">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+  <div id="toast" class="fixed bottom-20 left-5 sm:left-auto sm:right-24 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="toast-msg">복사되었습니다.</span>
   </div>
 
   <script>
+    // 구운동 주택별 공동현관 비밀번호 관리대장 (guun_dong_passcodes.pdf - 30개소)
+    const guunDongPasscodes = [
+      { no: 1, jibun: '139-19', name: '구운빌 나동', addr: '구운중로11번길 29-1', units: '8세대', frontPw: '경비열쇠4343종', unitPw: '0815*', elev: '○', note: '201~402호 매월초 수도검침 대상' },
+      { no: 2, jibun: '139-62', name: '구운빌 다동', addr: '구운중로11번길 27', units: '8세대', frontPw: '경비열쇠5334종', unitPw: '0815*', elev: '○', note: '201~402호 매월초 수도검침 대상' },
+      { no: 3, jibun: '303-1', name: '대명 하이빌', addr: '금호로185번길 16', units: '10세대', frontPw: '#1234#', unitPw: '0815*', elev: '○', note: '' },
+      { no: 4, jibun: '485', name: '', addr: '구운로64번길 25-9', units: '12세대', frontPw: '종1234', unitPw: '0815*', elev: '-', note: '리모델링 세대(공용수도 / 명의변경 안함)' },
+      { no: 5, jibun: '491-5', name: '', addr: '구운중로31번길 36-16', units: '4세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 주택 / 수도 메인밸브: B01호' },
+      { no: 6, jibun: '493-8', name: '', addr: '구운중로31번길 3', units: '11세대', frontPw: '#1234', unitPw: '열쇠', elev: '-', note: '' },
+      { no: 7, jibun: '495-5', name: '', addr: '구운로14번길 39-16', units: '10세대', frontPw: '종2580', unitPw: '0815*', elev: '-', note: '' },
+      { no: 8, jibun: '498-7', name: '', addr: '구운중로32번길 29', units: '10세대', frontPw: '종1234', unitPw: '0815*', elev: '-', note: '공용수도 리모델링 / 302호 거실 천장 곰팡이(하자보증보험)' },
+      { no: 9, jibun: '514-10', name: '카카오 하임', addr: '구운로27번길 13', units: '9세대', frontPw: '종5209', unitPw: '0815*', elev: '○', note: '' },
+      { no: 10, jibun: '515-6', name: '', addr: '구운중로14번길 11-6', units: '10세대', frontPw: '종1234', unitPw: '열쇠', elev: '-', note: '' },
+      { no: 11, jibun: '515-8', name: '', addr: '구운중로14번길 11-12', units: '10세대', frontPw: '종1234', unitPw: '열쇠', elev: '-', note: '창고 위치 / 공용분전반: 222 / CCTV 비번: 977' },
+      { no: 12, jibun: '521-9', name: '엘리시아', addr: '구운로45번길 11', units: '12세대', frontPw: '#1114#', unitPw: '0815*', elev: '○', note: '' },
+      { no: 13, jibun: '525', name: '', addr: '구운중로 8-9', units: '12세대', frontPw: '종7368', unitPw: '0815*', elev: '-', note: '창고(1층 현관입구) / 공용수도 리모델링 세대' },
+      { no: 14, jibun: '532-6', name: '', addr: '구운중로11번길 5-10', units: '3세대', frontPw: '종1234', unitPw: '0815*', elev: '-', note: '공용수도 리모델링 세대' },
+      { no: 15, jibun: '534-12', name: '', addr: '구운중로3번길 3', units: '7세대', frontPw: '종2580', unitPw: '0815*', elev: '-', note: '' },
+      { no: 16, jibun: '536-5', name: '', addr: '구운로45번길 45', units: '8세대', frontPw: '종8904', unitPw: '0815*', elev: '○', note: '' },
+      { no: 17, jibun: '538-8', name: '', addr: '구운로45번길 91-7', units: '12세대', frontPw: '종1315', unitPw: '열쇠', elev: '-', note: '' },
+      { no: 18, jibun: '538-9', name: '', addr: '구운로45번길 91-5', units: '10세대', frontPw: '종5389', unitPw: '열쇠', elev: '-', note: 'LP 공용함: 776' },
+      { no: 19, jibun: '931-9', name: '', addr: '구운로63번길 56-5', units: '8세대', frontPw: '종9319', unitPw: '0815*', elev: '○', note: '' },
+      { no: 20, jibun: '934-9', name: '퓨전빌', addr: '구운로85번길 47-11', units: '19세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '' },
+      { no: 21, jibun: '947-14', name: '', addr: '구운로47번길 16-18', units: '7세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 주택' },
+      { no: 22, jibun: '948-8', name: '', addr: '구운로47번길 16-5', units: '16세대', frontPw: '(수동/열쇠)', unitPw: '803호 열쇠', elev: '-', note: '20년 경과 주택 (2010)' },
+      { no: 23, jibun: '948-11', name: '경성빌리지', addr: '구운로47번길 22-6', units: '19세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 주택' },
+      { no: 24, jibun: '948-14', name: '', addr: '구운로47번길 22-14', units: '11세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 / 202호 도어락 비번변경: R 0815 R (R 0815 * 문열림)' },
+      { no: 25, jibun: '949-14', name: '', addr: '구운로47번길 30-18', units: '11세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 주택' },
+      { no: 26, jibun: '950-6', name: '구운 하이츠 A동', addr: '구운로47번길 30-3', units: '8세대', frontPw: '종4831', unitPw: '0815*', elev: '○', note: '' },
+      { no: 27, jibun: '950-6', name: '구운 하이츠 B동', addr: '구운로47번길 30-3', units: '8세대', frontPw: '종4831', unitPw: '0815*', elev: '○', note: '' },
+      { no: 28, jibun: '950-10', name: '구운 하이츠 C동', addr: '구운로63번길 29-23', units: '11세대', frontPw: '종4831', unitPw: '0815*', elev: '○', note: '1층 물탱크실 열쇠/비번: 0815' },
+      { no: 29, jibun: '955-2', name: '', addr: '구운로47번길 56-7', units: '14세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과 주택 (2007)' },
+      { no: 30, jibun: '967-2', name: '', addr: '구운로45번길 8-11', units: '6세대', frontPw: '(수동/열쇠)', unitPw: '열쇠', elev: '-', note: '20년 경과(2009) / 업무참고자료 공동현관 비번 참고: 9084#' }
+    ];
+
     // Data Definitions (Grounded 100% in 업무참고자료(LH).hwp)
     const cotisMappings = [
       { title: '충수 요청', space: '거실', material: 'AL창호', type: '누수 / 기계', detail: '급수/급탕배관공사 → 충수요청' },
@@ -1020,14 +1148,228 @@
         }
       });
 
-      // Password toggle
+      // Password toggle & Guun-dong Passcode Table
       let pwVisible = false;
+      let pcFilter = 'all';
+
+      function renderPasscodeTable(search = '') {
+        const tbody = document.getElementById('passcode-table-body');
+        if (!tbody) return;
+        const kw = search.trim().toLowerCase();
+        const rows = guunDongPasscodes.filter(r => {
+          if (pcFilter === 'auto' && r.frontPw === '(수동/열쇠)') return false;
+          if (pcFilter === 'manual' && r.frontPw !== '(수동/열쇠)') return false;
+          if (pcFilter === 'elevator' && r.elev !== '○') return false;
+          if (!kw) return true;
+          return r.jibun.toLowerCase().includes(kw) || r.name.toLowerCase().includes(kw) || r.addr.toLowerCase().includes(kw) || r.note.toLowerCase().includes(kw);
+        });
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">일치하는 주택이 없습니다.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(r => {
+          const isManual = r.frontPw === '(수동/열쇠)';
+          const frontDisplay = isManual ? '<span class="text-slate-400">(수동/열쇠)</span>' : `<span class="pw-val font-mono font-bold text-sky-700" data-pw="${r.frontPw}">${pwVisible ? r.frontPw : '••••'}</span>`;
+          const unitIsKey = r.unitPw.includes('열쇠');
+          const unitDisplay = unitIsKey ? `<span class="text-slate-500">${r.unitPw}</span>` : `<span class="pw-val font-mono font-semibold text-emerald-700" data-pw="${r.unitPw}">${pwVisible ? r.unitPw : '••••'}</span>`;
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-2.5 text-slate-400">${r.no}</td>
+              <td class="px-4 py-2.5 font-bold text-slate-900 whitespace-nowrap">구운동 ${r.jibun}</td>
+              <td class="px-4 py-2.5">
+                ${r.name ? `<div class="font-semibold text-slate-800">${r.name}</div>` : ''}
+                <div class="text-xs text-slate-500">${r.addr}</div>
+                ${r.note ? `<div class="text-[11px] text-amber-700 mt-0.5">${r.note}</div>` : ''}
+              </td>
+              <td class="px-4 py-2.5 text-slate-600 whitespace-nowrap">${r.units}</td>
+              <td class="px-4 py-2.5 whitespace-nowrap">${frontDisplay}</td>
+              <td class="px-4 py-2.5 whitespace-nowrap">${unitDisplay}</td>
+              <td class="px-4 py-2.5 text-center">${r.elev === '○' ? '<span class="text-sky-600 font-bold">○</span>' : '<span class="text-slate-300">-</span>'}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      renderPasscodeTable();
+      document.getElementById('passcode-search').addEventListener('input', e => renderPasscodeTable(e.target.value));
+      document.querySelectorAll('.pc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pcFilter = btn.dataset.pcFilter;
+          document.querySelectorAll('.pc-filter-btn').forEach(b => { b.classList.remove('active'); b.classList.add('bg-slate-100', 'text-slate-700'); });
+          btn.classList.add('active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
+          renderPasscodeTable(document.getElementById('passcode-search').value);
+        });
+      });
+
       document.getElementById('toggle-pw-btn').addEventListener('click', function () {
         pwVisible = !pwVisible;
         document.querySelectorAll('.pw-val').forEach(el => {
           el.textContent = pwVisible ? el.dataset.pw : '••••';
         });
         this.querySelector('span').textContent = pwVisible ? '비밀번호 가리기' : '비밀번호 전체 보기';
+      });
+
+      // Chatbot Engine
+      const chatbotPanel = document.getElementById('chatbot-panel');
+      const chatbotMessages = document.getElementById('chatbot-messages');
+      const chatbotInput = document.getElementById('chatbot-input');
+
+      function appendChatMsg(role, htmlContent) {
+        const wrap = document.createElement('div');
+        wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const bubble = document.createElement('div');
+        bubble.className = role === 'user'
+          ? 'max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-sky-600 text-white text-xs sm:text-sm leading-relaxed shadow-sm'
+          : 'max-w-[90%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm leading-relaxed shadow-sm space-y-1.5';
+        bubble.innerHTML = htmlContent;
+        wrap.appendChild(bubble);
+        chatbotMessages.appendChild(wrap);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function initChatWelcome() {
+        chatbotMessages.innerHTML = '';
+        appendChatMsg('bot', `
+          <div class="font-bold text-slate-900">안녕하세요! LH 시설관리 도우미입니다.</div>
+          <div class="text-xs text-slate-600">구운동 지번(예: <strong>514-10</strong>, <strong>950-6</strong>)이나 건물명, 또는 <strong>충수 COTIS</strong>, <strong>당직</strong>, <strong>에어컨</strong> 등을 물어보세요.</div>
+        `);
+      }
+      initChatWelcome();
+
+      function answerChatbot(rawQuery) {
+        const q = rawQuery.trim();
+        const ql = q.toLowerCase().replace(/\s+/g, '');
+
+        // 1. Check Guun-dong passcodes by jibun (e.g. 514-10, 485, 950-6) or building/road name
+        const jibunMatches = guunDongPasscodes.filter(r => {
+          const jClean = r.jibun.toLowerCase();
+          const nameClean = r.name.toLowerCase().replace(/\s+/g, '');
+          const addrClean = r.addr.toLowerCase().replace(/\s+/g, '');
+          return q.includes(r.jibun) || (r.name && ql.includes(nameClean)) || (ql.length >= 2 && (jClean.includes(ql.replace(/비번|비밀번호|현관|공가|구운동/g, '')) && ql.replace(/비번|비밀번호|현관|공가|구운동/g, '').length >= 3)) || (ql.length >= 3 && addrClean.includes(ql));
+        });
+
+        if (jibunMatches.length > 0) {
+          const cards = jibunMatches.map(r => {
+            const copyVal = r.frontPw !== '(수동/열쇠)' ? r.frontPw : r.unitPw;
+            return `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-slate-900">구운동 ${r.jibun} ${r.name ? `(${r.name})` : ''}</span>
+                  <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">${r.units} · 승강기 ${r.elev}</span>
+                </div>
+                <div class="text-[11px] text-slate-500">${r.addr}</div>
+                <div class="grid grid-cols-2 gap-1.5 pt-1 text-xs">
+                  <div class="bg-white p-1.5 rounded-lg border border-slate-100">
+                    <div class="text-[10px] text-slate-400">공동현관</div>
+                    <div class="font-mono font-bold text-sky-700">${r.frontPw}</div>
+                  </div>
+                  <div class="bg-white p-1.5 rounded-lg border border-slate-100">
+                    <div class="text-[10px] text-slate-400">공가세대</div>
+                    <div class="font-mono font-bold text-emerald-700">${r.unitPw}</div>
+                  </div>
+                </div>
+                ${r.note ? `<div class="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded-lg">${r.note}</div>` : ''}
+                <div class="pt-0.5 flex justify-end">
+                  <button type="button" data-copy="${copyVal}" class="copy-btn text-[11px] text-sky-700 hover:underline font-medium">비번 복사 (${copyVal})</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          return `<div><strong>구운동 ${jibunMatches.length}건</strong> 조회 결과입니다.</div>${cards}`;
+        }
+
+        // 2. Special Building (인계동 1132-18)
+        if (ql.includes('1132-18') || ql.includes('인계동') || ql.includes('아델라움')) {
+          return `<strong>인계동 1132-18 (테라스 더 아델라움)</strong><br/>임의의 두 자리 숫자를 먼저 누른 뒤 <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold">8420*</code> 입력`;
+        }
+
+        // 3. Management offices (오피스텔/아파트)
+        const offices = [
+          { k: ['로얄2', '로얄팰리스2'], t: '로얄팰리스 2차 (오피스텔 59세대)', v: 'B1층 / 031-278-7307 · 리모컨 4개(TV·FCU흰색·열교환기·빨래건조대)' },
+          { k: ['로얄3', '로얄팰리스3'], t: '로얄팰리스 3차 (오피스텔 121세대)', v: 'B1층 / 031-278-6603 · 리모컨 4개(TV·FCU흰색·열교환기·빨래건조대)' },
+          { k: ['로얄4', '로얄팰리스4'], t: '로얄팰리스 4차 (오피스텔 63세대)', v: '1층 / 031-297-8850 · 리모컨 4개(TV·FCU흰/검·열교환기·빨래건조대)' },
+          { k: ['동광', '뷰웰'], t: '호매실 동광뷰웰 (오피스텔 85세대)', v: 'B3층 / 031-227-0601 · 리모컨 1개(FCU 흰색/하늘색)' },
+          { k: ['에이스', '카운티'], t: '에이스카운티포유 (오피스텔 8세대)', v: '1층 / 031-278-7217 · 리모컨 1개(FCU 흰색/하늘색)' },
+          { k: ['엠코', '르본느'], t: '서수원엠코타운르본느 (아파트 1세대)', v: 'APT 출입문 옆 / 031-298-7224' },
+          { k: ['푸르지오', '레이크'], t: '서수원레이크푸르지오 1단지 (아파트 1세대)', v: '031-278-4741' },
+          { k: ['자이'], t: '서수원자이 (아파트 4세대)', v: '관리소 번호 미기재' }
+        ];
+        const officeHit = offices.find(o => o.k.some(kw => ql.includes(kw)));
+        if (officeHit) return `<strong>${officeHit.t}</strong><br/>${officeHit.v}`;
+
+        // 4. COTIS mappings
+        const cotisHits = cotisMappings.filter(c =>
+          c.title.toLowerCase().replace(/\s+/g, '').includes(ql) ||
+          c.material.toLowerCase().replace(/\s+/g, '').includes(ql) ||
+          ql.split('').length >= 2 && (c.title + c.detail + c.material).toLowerCase().includes(q.toLowerCase().replace(/cotis|코티스|접수/gi, '').trim() || '___')
+        );
+        if (cotisHits.length > 0) {
+          return `<strong>COTIS 공종 안내 (${cotisHits.length}건)</strong>` + cotisHits.slice(0, 3).map(c =>
+            `<div class="p-2 bg-slate-50 rounded-lg text-xs border border-slate-100"><strong>${c.title}</strong><br/>공간: ${c.space} | 자재: ${c.material} | ${c.type}<br/><span class="text-slate-500">${c.detail}</span></div>`
+          ).join('');
+        }
+
+        // 5. Keyword manual topics
+        if (ql.includes('당직')) {
+          return `<strong>당직 근무 핵심</strong><br/>• 시작 10분전 공용폰으로 LH 당직실(<code class="font-mono">010-3821-8331</code>) 문자 보고<br/>• 착신전환(U+모바일매니저) 후 공용폰 전원 OFF 금지 (익일 08:30 김남기 대리 확인 후 해제)<br/>• 사망·화재·침수: ① 유선보고 ② 보고서 작성`;
+        }
+        if (ql.includes('퇴수') || ql.includes('충수') || ql.includes('최소난방') || ql.includes('겨울')) {
+          return `<strong>겨울철 퇴수 · 충수 · 최소난방</strong><br/>• <strong>개별 계량기 세대:</strong> 강제퇴수 ○, 최소난방 ×<br/>• <strong>공용 수도 세대:</strong> 강제퇴수 ×, 최소난방(12℃) ○<br/>• 입주 순서: ① 충수 완료 → ② LH 입주청소 → ③ 가스개방 → ④ 최소난방 온도조절`;
+        }
+        if (ql.includes('에어컨') || ql.includes('빌트인') || ql.includes('세탁기') || ql.includes('사업자')) {
+          return `<strong>빌트인(에어컨·세탁기) 처리</strong><br/>• 입주자 개인 선결제 금지 (LH 직접 지급)<br/>• 제출서류 5종: 명함, 견적서, 전·후 사진, 계좌사본, 사업자등록증<br/>• LH 사업자번호: <button type="button" data-copy="135-82-14276" class="copy-btn font-mono font-bold text-sky-700 underline">135-82-14276</button>`;
+        }
+        if (ql.includes('콜센터') || ql.includes('보일러') || ql.includes('공용폰') || ql.includes('차량')) {
+          return `<strong>주요 연락처</strong><br/>• 서팀 공용폰: 010-5532-4874 / 차량: 231허 4692<br/>• 콜센터(바로처리): 1670-8572 (개별 보일러 본체/S/W)<br/>• LG남수원: 031-233-3168 (TV리모컨 24,000원)<br/>• 상수도사업소: 031-5191-1983 (개별수도 누수)`;
+        }
+        if (ql.includes('검침')) {
+          return `<strong>계량기 검침 기준</strong><br/>• 오피스텔: 검침 없음 / 아파트: 가스 ○<br/>• 다가구: 가스·전기 ○ (구운동 139-19, 139-62 201~402호 매월초 수도검침)<br/>• 전기: <strong>7 표시될 때</strong> 사진촬영, 소숫점 앞까지 / 가스: 바코드 뒷4자리, 검정색 부분만`;
+        }
+        if (ql.includes('그린리모델링') || ql.includes('도배') || ql.includes('장판')) {
+          return `<strong>그린리모델링 & 장기거주 도배장판</strong><br/>• 15년 이상 퇴거: 건축만 [그린리모델링] 3건 분리 접수<br/>• 10년 장기거주 짐이동 지원: 기초수급자(필수) + 장애인/65세이상/18세미만 중 1개`;
+        }
+
+        // 6. Fallback to Q&A search
+        const qaHit = qaItems.find(item => item.q.toLowerCase().includes(q.toLowerCase()) || item.a.toLowerCase().includes(q.toLowerCase()));
+        if (qaHit) {
+          return `<strong>[민원 Q&A] ${qaHit.q}</strong><br/>${qaHit.a}`;
+        }
+
+        return `입력하신 "<strong>${q}</strong>"에 대한 정확한 항목을 찾지 못했습니다.<br/><span class="text-xs text-slate-500">예: <code>514-10</code>, <code>구운 하이츠</code>, <code>로얄3차</code>, <code>충수</code>, <code>당직</code>, <code>검침</code> 등으로 질문해 보세요.</span>`;
+      }
+
+      function toggleChatbot(forceOpen) {
+        const isHidden = chatbotPanel.classList.contains('hidden');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
+        chatbotPanel.classList.toggle('hidden', !shouldOpen);
+        if (shouldOpen) {
+          setTimeout(() => chatbotInput.focus(), 50);
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      document.getElementById('chatbot-fab').addEventListener('click', () => toggleChatbot());
+      document.getElementById('top-chatbot-btn').addEventListener('click', () => toggleChatbot(true));
+      document.getElementById('chatbot-close-btn').addEventListener('click', () => toggleChatbot(false));
+      document.getElementById('chatbot-clear-btn').addEventListener('click', initChatWelcome);
+
+      document.getElementById('chatbot-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = chatbotInput.value.trim();
+        if (!val) return;
+        appendChatMsg('user', val);
+        chatbotInput.value = '';
+        const reply = answerChatbot(val);
+        appendChatMsg('bot', reply);
+      });
+
+      document.querySelectorAll('.chat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const q = chip.dataset.chatQ;
+          appendChatMsg('user', q);
+          appendChatMsg('bot', answerChatbot(q));
+        });
       });
 
       // Global search
