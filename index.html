@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LH 매입임대 시설관리 업무 매뉴얼 Pro | 수원권 주거행복지원센터</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .nav-item.active {
+      background-color: #0284c7;
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden bg-slate-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center font-bold text-sm">LH</div>
+      <div>
+        <h1 class="text-sm font-bold leading-tight">LH 시설관리 매뉴얼 Pro</h1>
+        <p class="text-[11px] text-slate-400">수원권 주거행복지원센터 (서팀)</p>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" aria-label="메뉴 열기">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-slate-200 transform -translate-x-full lg:translate-x-0 lg:static lg:flex-shrink-0 transition-transform duration-200 flex flex-col">
+    <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center font-bold text-white shadow">LH</div>
+        <div>
+          <div class="font-bold text-white text-sm tracking-tight">매입임대 시설관리 Pro</div>
+          <div class="text-xs text-slate-400">수원권 주거행복지원센터</div>
+        </div>
+      </div>
+      <button id="close-sidebar-btn" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto custom-scroll" id="nav-list">
+      <button type="button" data-section="dashboard" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>통합 현황 & 빠른검색</span>
+      </button>
+      <button type="button" data-section="contacts" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="phone-call" class="w-4 h-4"></i>
+        <span>연락처·관리소·비번</span>
+      </button>
+      <button type="button" data-section="cotis" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="monitor-check" class="w-4 h-4"></i>
+        <span>COTIS·문서·전산</span>
+      </button>
+      <button type="button" data-section="move" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+        <span>입주·퇴거·검침</span>
+      </button>
+      <button type="button" data-section="seasonal" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="thermometer-snowflake" class="w-4 h-4"></i>
+        <span>계절관리·공가점검</span>
+      </button>
+      <button type="button" data-section="complaints" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="wrench" class="w-4 h-4"></i>
+        <span>빌트인·리모컨·민원Q&A</span>
+      </button>
+      <button type="button" data-section="duty" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+        <span>당직 근무·긴급대응</span>
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800 text-xs text-slate-400 space-y-1.5">
+      <div class="flex justify-between"><span>담당구역</span><span class="text-slate-200 font-medium">구운·당수·금곡·입북</span></div>
+      <div class="flex justify-between"><span>공용폰(서팀)</span><span class="text-sky-400 font-medium">010-5532-4874</span></div>
+      <div class="flex justify-between"><span>공용차량</span><span class="text-slate-200 font-medium">231허 4692</span></div>
+    </div>
+  </aside>
+
+  <!-- Backdrop for mobile sidebar -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Search & Quick Bar -->
+    <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 sticky top-[52px] lg:top-0 z-30">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div class="relative flex-1 max-w-xl">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="global-search" type="text" placeholder="통합 검색: 예) 누수, 백시멘트, 로얄3차, 도어락, 검침, 비번, 퇴수..." class="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition" />
+          <button id="clear-search-btn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" data-copy="135-82-14276" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-600"></i>
+            LH 사업자번호
+          </button>
+          <button type="button" data-copy="1670-8572" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
+            콜센터 1670-8572
+          </button>
+          <button type="button" data-copy="010-5532-4874" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-xs font-medium text-sky-700 transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            서팀 공용폰
+          </button>
+        </div>
+      </div>
+      <!-- Global Search Results Dropdown -->
+      <div id="global-search-results" class="hidden max-w-6xl mx-auto mt-3 bg-white border border-slate-200 rounded-xl shadow-lg p-3 max-h-80 overflow-y-auto custom-scroll"></div>
+    </div>
+
+    <!-- Section Container -->
+    <div class="p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-6">
+
+      <!-- SECTION 1: DASHBOARD -->
+      <section id="sec-dashboard" class="app-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">수원권 주거행복지원센터 현황</h2>
+            <p class="text-sm text-slate-500">기준일: 2025년 7월 4일 | 담당지역: 구운동, 당수동, 금곡동, 입북동</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium w-fit">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+            공가 점검: 월 2회 (공가 세대점검표 일치 필수)
+          </span>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">총 관리대상</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1">660 <span class="text-sm font-normal text-slate-500">세대</span></div>
+            <div class="text-xs text-slate-500 mt-2">다가구 318 · 오피스텔 336 · 아파트 6</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">총 공가 현황</div>
+            <div class="text-2xl font-bold text-rose-600 mt-1">171 <span class="text-sm font-normal text-slate-500">세대</span></div>
+            <div class="text-xs text-slate-500 mt-2">다가구 83 · 오피스텔/아파트 88 (25.9%)</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">창고 위치</div>
+            <div class="text-base font-bold text-slate-900 mt-1">구운동 515-8 / 525</div>
+            <div class="text-xs text-slate-500 mt-2">구운동 525: 1층 현관입구</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">주요 업무 포털</div>
+            <div class="text-base font-bold text-sky-700 mt-1">COTIS 매일 확인</div>
+            <div class="text-xs text-slate-500 mt-2">신·하자접수, 관리소 확인요청, 반려건</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">주택유형별 관리세대 vs 공가 현황</h3>
+            <div class="relative h-64">
+              <canvas id="vacancyChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">오피스텔·아파트 단지별 관리 세대수</h3>
+            <div class="relative h-64">
+              <canvas id="complexChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Shortcuts -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">현장 업무 바로가기</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" data-jump="cotis" class="jump-btn p-3 rounded-xl border border-slate-200 hover:border-sky-400 hover:bg-sky-50 text-left transition">
+              <i data-lucide="search-code" class="w-5 h-5 text-sky-600 mb-1.5"></i>
+              <div class="text-sm font-semibold text-slate-800">COTIS 공종 찾기</div>
+              <div class="text-xs text-slate-500">공간·부위자재·유형 검색</div>
+            </button>
+            <button type="button" data-jump="move" class="jump-btn p-3 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 text-left transition">
+              <i data-lucide="check-square" class="w-5 h-5 text-emerald-600 mb-1.5"></i>
+              <div class="text-sm font-semibold text-slate-800">입·퇴거 점검표</div>
+              <div class="text-xs text-slate-500">체크리스트 & 안내문자</div>
+            </button>
+            <button type="button" data-jump="seasonal" class="jump-btn p-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-left transition">
+              <i data-lucide="snowflake" class="w-5 h-5 text-indigo-600 mb-1.5"></i>
+              <div class="text-sm font-semibold text-slate-800">퇴수·충수 판별기</div>
+              <div class="text-xs text-slate-500">개별/공용수도 계절 조치</div>
+            </button>
+            <button type="button" data-jump="duty" class="jump-btn p-3 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50 text-left transition">
+              <i data-lucide="message-square-plus" class="w-5 h-5 text-amber-600 mb-1.5"></i>
+              <div class="text-sm font-semibold text-slate-800">당직 보고 문자</div>
+              <div class="text-xs text-slate-500">10분 전 보고 자동생성</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CONTACTS & PASSWORDS -->
+      <section id="sec-contacts" class="app-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-slate-900">연락처 · 관리사무소 · 주요 비밀번호</h2>
+          <button id="toggle-pw-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-medium hover:bg-slate-700 w-fit transition">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>비밀번호 전체 보기</span>
+          </button>
+        </div>
+
+        <!-- Core Emergency & Admin Contacts -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-sky-600 mb-1">센터 / 현장 기본</div>
+            <ul class="space-y-2 text-sm">
+              <li class="flex justify-between items-center"><span>공용폰 (서팀)</span><button type="button" data-copy="010-5532-4874" class="copy-btn font-mono font-semibold text-sky-700 hover:underline">010-5532-4874</button></li>
+              <li class="flex justify-between items-center"><span>LH 당직실</span><button type="button" data-copy="010-3821-8331" class="copy-btn font-mono font-semibold text-rose-600 hover:underline">010-3821-8331</button></li>
+              <li class="flex justify-between items-center"><span>콜센터 (바로처리)</span><button type="button" data-copy="1670-8572" class="copy-btn font-mono font-semibold text-slate-800 hover:underline">1670-8572</button></li>
+              <li class="flex justify-between items-center"><span>공용차량</span><span class="font-semibold">231허 4692</span></li>
+              <li class="flex justify-between items-center"><span>LH 사업자번호</span><button type="button" data-copy="135-82-14276" class="copy-btn font-mono text-xs font-semibold text-slate-700 hover:underline">135-82-14276</button></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-emerald-600 mb-1">유관기관 / 서비스센터</div>
+            <ul class="space-y-2 text-sm">
+              <li class="flex justify-between items-center"><span>LG전자 남수원관리소</span><button type="button" data-copy="031-233-3168" class="copy-btn font-mono font-semibold text-slate-800 hover:underline">031-233-3168</button></li>
+              <li class="text-xs text-slate-500 bg-slate-50 p-2 rounded-lg">TV리모컨 구입: 24,000원 (영수증 발행 첨부)</li>
+              <li class="flex justify-between items-center"><span>수원시 상수도사업소</span><button type="button" data-copy="031-5191-1983" class="copy-btn font-mono font-semibold text-slate-800 hover:underline">031-5191-1983</button></li>
+              <li class="text-xs text-slate-500 bg-slate-50 p-2 rounded-lg">개별 수도 계량기 누수 접수 (공용수도는 LH 접수)</li>
+              <li class="flex justify-between items-center"><span>개별수도 신고(리모델링)</span><span class="font-mono text-xs">031-228-4920~4922</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-amber-600 mb-1">당직 착신전환 참고 연락처</div>
+            <ul class="space-y-2 text-sm">
+              <li class="flex justify-between items-center"><span>북팀 김상수 주임</span><button type="button" data-copy="010-8259-4874" class="copy-btn font-mono text-slate-800 hover:underline">010-8259-4874</button></li>
+              <li class="flex justify-between items-center"><span>당직 테스트 발신</span><span class="font-mono text-xs text-slate-600">010-8870-1388 → 031-238-2332</span></li>
+              <li class="flex justify-between items-center"><span>당직 해제 확인</span><span class="text-xs font-medium">김남기 대리 (08:30경)</span></li>
+              <li class="flex justify-between items-center"><span>위니아 서비스</span><span class="font-mono text-slate-700">1588-1588</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Management Offices Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800">단지별 관리사무소 현황</h3>
+            <span class="text-xs text-slate-500">전화번호 클릭 시 복사</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                <tr>
+                  <th class="px-5 py-3">단지명</th>
+                  <th class="px-5 py-3">유형 / 세대수</th>
+                  <th class="px-5 py-3">위치</th>
+                  <th class="px-5 py-3">연락처</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">로얄팰리스 2차</td><td class="px-5 py-3 text-slate-500">오피스텔 (59)</td><td class="px-5 py-3">B1층</td><td class="px-5 py-3"><button type="button" data-copy="031-278-7307" class="copy-btn font-mono text-sky-700 hover:underline">031-278-7307</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">로얄팰리스 3차</td><td class="px-5 py-3 text-slate-500">오피스텔 (121)</td><td class="px-5 py-3">B1층</td><td class="px-5 py-3"><button type="button" data-copy="031-278-6603" class="copy-btn font-mono text-sky-700 hover:underline">031-278-6603</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">로얄팰리스 4차</td><td class="px-5 py-3 text-slate-500">오피스텔 (63)</td><td class="px-5 py-3">1층</td><td class="px-5 py-3"><button type="button" data-copy="031-297-8850" class="copy-btn font-mono text-sky-700 hover:underline">031-297-8850</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">호매실 동광뷰웰</td><td class="px-5 py-3 text-slate-500">오피스텔 (85)</td><td class="px-5 py-3">B3층</td><td class="px-5 py-3"><button type="button" data-copy="031-227-0601" class="copy-btn font-mono text-sky-700 hover:underline">031-227-0601</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">에이스카운티포유</td><td class="px-5 py-3 text-slate-500">오피스텔 (8)</td><td class="px-5 py-3">1층</td><td class="px-5 py-3"><button type="button" data-copy="031-278-7217" class="copy-btn font-mono text-sky-700 hover:underline">031-278-7217</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">서수원엠코타운르본느</td><td class="px-5 py-3 text-slate-500">아파트 (1)</td><td class="px-5 py-3">APT 출입문 옆</td><td class="px-5 py-3"><button type="button" data-copy="031-298-7224" class="copy-btn font-mono text-sky-700 hover:underline">031-298-7224</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">서수원레이크푸르지오 1단지</td><td class="px-5 py-3 text-slate-500">아파트 (1)</td><td class="px-5 py-3">-</td><td class="px-5 py-3"><button type="button" data-copy="031-278-4741" class="copy-btn font-mono text-sky-700 hover:underline">031-278-4741</button></td></tr>
+                <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-medium">서수원자이</td><td class="px-5 py-3 text-slate-500">아파트 (4)</td><td class="px-5 py-3">-</td><td class="px-5 py-3 text-slate-400">미기재</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Passwords & Building Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
+              출입문 · 분전반 · CCTV · 밸브 위치/비번
+            </h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                <span>구운동 967-2 (공동현관)</span>
+                <span class="pw-val font-mono font-bold text-slate-800" data-pw="9084#">•••••</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                <span>구운동 950-10 구운하이츠 C동 (1층 물탱크실)</span>
+                <span class="pw-val font-mono font-bold text-slate-800" data-pw="0815">••••</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                <span>구운동 515-8 (공용분전반 / CCTV)</span>
+                <span class="pw-val font-mono font-bold text-slate-800" data-pw="분전반 222 / CCTV 977">••••••</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                <span>구운동 538-9 (LP 공용함)</span>
+                <span class="pw-val font-mono font-bold text-slate-800" data-pw="776">•••</span>
+              </div>
+              <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl">
+                <span>구운동 491-5 (수도 메인밸브 위치)</span>
+                <span class="font-semibold text-sky-700">B01호</span>
+              </div>
+              <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+                <div><strong>구운동 948-14 202호 도어락 비번변경:</strong> 커버 확인 필수! <code class="bg-white px-1 rounded">R 0815 R</code> (주의: <code class="bg-white px-1 rounded">R 0815 *</code> 누르면 문열림)</div>
+                <div><strong>인계동 1132-18 (테라스 더 아델라움):</strong> 임의 두자리 숫자 터치 후 <span class="pw-val font-mono font-bold" data-pw="8420*">•••••</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800 mb-2">20년 경과 주택 (구운동)</h3>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">967-2 (2009)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">947-14</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">948-8 (2010)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">948-14</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">948-11</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">949-14</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">955-2 (2007)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">491-5</span>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800 mb-2">리모델링 세대 (공용수도 / 명의변경 안함)</h3>
+              <div class="flex flex-wrap gap-1.5 text-xs mb-2">
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-medium">구운동 485</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-medium">구운동 498-7</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-medium">구운동 525</span>
+                <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-medium">구운동 532-6</span>
+              </div>
+              <p class="text-xs text-slate-500">입주 시 개별수도(031-228-4920~4922) 명의변경 신고 대상 아님. 겨울철 강제퇴수 불가 → 최소난방(12℃) 유지.</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl text-xs text-slate-700">
+              <strong>구운동 498-7 302호 특이사항:</strong> 거실 천장 및 창문 옆 곰팡이 오염 → <strong>하자보증보험</strong>으로 처리 예정.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: COTIS & OFFICE IT -->
+      <section id="sec-cotis" class="app-section hidden space-y-6">
+        <h2 class="text-xl font-bold text-slate-900">COTIS (건설기술정보시스템) · 문서 · 전산 매뉴얼</h2>
+
+        <!-- Interactive COTIS Mapper -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-800">COTIS 공종 · 공간 · 부위자재 빠른 검색기</h3>
+              <p class="text-xs text-slate-500">하자 증상이나 키워드를 입력하면 정확한 COTIS 입력 항목을 바로 확인할 수 있습니다.</p>
+            </div>
+            <input id="cotis-search" type="text" placeholder="예: 충수, 양변기, 누수, 수목, 로비폰, 도배..." class="sm:w-64 px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">업무 / 증상</th>
+                  <th class="px-4 py-2.5">공간</th>
+                  <th class="px-4 py-2.5">부위자재</th>
+                  <th class="px-4 py-2.5">하자유형 / 공종</th>
+                  <th class="px-4 py-2.5">세부공종 / 비고</th>
+                </tr>
+              </thead>
+              <tbody id="cotis-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- COTIS Workflow & Troubleshooting -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">신·하자 접수 및 매일 확인사항</h3>
+            <ol class="list-decimal list-inside space-y-1.5 text-sm text-slate-700">
+              <li><strong>매일 확인:</strong> 신-하자 접수(접수, 업체반려, 본부반려, 수용불가) 및 관리소 확인요청 처리</li>
+              <li><strong>경로:</strong> 유지관리 → 하자접수 처리 → 신.하자 접수</li>
+              <li><strong>대분류 & 검색:</strong> 동별(코티스번호) 또는 세대별(동, 호) 검색 → 기존 접수건 있으면 <strong>파일 추가 → 접수본부 이관</strong></li>
+              <li><strong>신규 행추가:</strong> 진행상태(접수), 구분(유지보수/전문공사[에어콘청년세대]), 보수구분(일상/전문/긴급[감독관 선보고, 업체 전화독촉])</li>
+              <li><strong>업체반려 재접수:</strong> 행복사 → 첨부파일(바탕화면 다운로드) → 비고란 기재(<code class="bg-slate-100 px-1 rounded text-xs">업체반려 건 재접수(코티스번호)</code>) → 저장 → 파일첨부</li>
+              <li><strong>천장 누수(비LH세대 포함):</strong> 위층 LH세대 주소(코티스번호)로 접수, 위층 연락처 기재 → 기계 누수완료 후 건축 이관(도배 등)</li>
+            </ol>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">문서 작성 · 전산 · 출력 · 스캔 팁</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs">
+                <strong>COTIS 안 열릴 때:</strong> 설정(···) → 프로필 → 기본브라우저 → 페이지 추가(<code class="bg-white px-1 rounded">http://cotis.lh.or.kr/main.jsp</code>) *빠져나감(×)
+              </li>
+              <li><strong>보수요청서(5종):</strong> 1.건축 2.전기 3.토목 4.기계 5.통신코티스 → 하자접수대장(1팀) 제목 기재 후 발송번호 입력</li>
+              <li><strong>복사기 스캔:</strong> 문서(하늘방향) → 메뉴 → 스캔 → 등록전송 → 우리이름(서팀) → 스타트 → PC 스캔문서 클릭 → 바탕화면(퇴거등록) 저장</li>
+              <li><strong>카톡 QR 로그인:</strong> PC 배경화면 QR → 공용폰 카톡(돋보기) 촬영</li>
+              <li><strong>인쇄/엑셀:</strong> 칼라(Hp67CCD), 업무일지(양면-짧은면), 엑셀 부분인쇄(인쇄영역 설정 / 반복할행 1~2행)</li>
+              <li><strong>매월말 현황 & CCTV:</strong> Dropbox 다운로드(임대차 현황 사용자 지정 정렬: 열C, 열F / CCTV 비번 변경 저장)</li>
+              <li><strong>PDF→PNG & 종료:</strong> Print Scrn 캡처영역 저장 / PC 종료 <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-xs">Ctrl+Alt+Del</kbd></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MOVE IN / MOVE OUT / METERING -->
+      <section id="sec-move" class="app-section hidden space-y-6">
+        <h2 class="text-xl font-bold text-slate-900">입주 · 퇴거 점검 · 검침 · 장기/그린리모델링</h2>
+
+        <!-- Interactive Checklist & Message Generator -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-2">
+                <button type="button" data-cl-tab="movein" class="cl-tab-btn tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition">입주 점검</button>
+                <button type="button" data-cl-tab="moveout" class="cl-tab-btn tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 transition">퇴거 점검</button>
+              </div>
+              <button id="reset-cl-btn" type="button" class="text-xs text-slate-500 hover:text-rose-600 underline">초기화</button>
+            </div>
+            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+              <div id="cl-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="text-xs text-slate-500 flex justify-between">
+              <span id="cl-progress-text">0 / 0 완료</span>
+              <span>체크 상태 자동 저장</span>
+            </div>
+            <div id="cl-items" class="space-y-2 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+          </div>
+
+          <!-- Move-out Resident SMS Generator & Key Rules -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">퇴거 시(이사 시) 입주민 안내문자 (7대 요청사항)</h3>
+              <button type="button" id="copy-moveout-sms" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 문자 복사
+              </button>
+            </div>
+            <pre id="moveout-sms-text" class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-3.5 whitespace-pre-wrap text-slate-700 leading-relaxed font-sans">[LH 수원권 주거행복지원센터 퇴거(이사) 안내]
+1. 퇴거 시 도어록 건전지는 분리해서 신발장 서랍에 넣어주세요.
+2. 리모컨 등은 가져가지 마시고 꼭 반납해 주세요. (미반납 시 구입 비용 청구)
+3. 냉장고의 음식물은 모두 비워주세요.
+4. 개인 짐은 모두 빼주세요. (다음 세입자 사용 명목으로 놓고 가지 말아주세요)
+5. 퇴거 후 간단한 청소 부탁드립니다.
+6. 퇴거점검 결과 입주자 과실 확인 시 원상복구 비용이 청구될 수 있습니다. (도배지, 바닥, 타일, 욕실 액세서리 등)
+7. 2항~5항 미이행으로 관리소에서 처리 시 처리 비용이 청구될 수 있습니다.</pre>
+            <div class="p-3 bg-sky-50 border border-sky-200 rounded-xl text-xs text-sky-900 space-y-1">
+              <div><strong>메일머지(점검표 생성):</strong> 빈 공간 <kbd class="bg-white px-1 rounded border">Alt+M</kbd> → 한글/엑셀 선택 → 만들기 → 퇴거 → 해당주소 선택</div>
+              <div><strong>점검 순서:</strong> 도배(벽/천장: 거실·주방·침실1~3) → 장판 → 현관·주방·거실·발코니·침실·욕실·빌트인</div>
+              <div><strong>서명/스캔:</strong> 세대점검표(입주자 3곳, 점검자 1곳) + 개인정보동의서 | <strong>퇴거: 스캔(O), 입주: 스캔(×)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metering Table -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">유형별 계량기 검침 기준 및 기록 요령</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-slate-600 text-xs">
+                <tr>
+                  <th class="px-4 py-2.5">구분</th>
+                  <th class="px-4 py-2.5">가스 검침</th>
+                  <th class="px-4 py-2.5">전기 검침</th>
+                  <th class="px-4 py-2.5">수도 검침</th>
+                  <th class="px-4 py-2.5">비고</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="px-4 py-2.5 font-medium">오피스텔</td><td class="px-4 py-2.5 text-slate-400">×</td><td class="px-4 py-2.5 text-slate-400">×</td><td class="px-4 py-2.5 text-slate-400">×</td><td class="px-4 py-2.5 text-xs text-slate-500">로얄2·3·4차, 동광뷰웰, 에이스카운티포유 (검침 없음)</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">아파트</td><td class="px-4 py-2.5 text-emerald-600 font-bold">○</td><td class="px-4 py-2.5 text-slate-400">×</td><td class="px-4 py-2.5 text-slate-400">×</td><td class="px-4 py-2.5 text-xs text-slate-500">서수원엠코/레이크푸르지오/자이 (검침 확인바람)</td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">다가구주택</td><td class="px-4 py-2.5 text-emerald-600 font-bold">○</td><td class="px-4 py-2.5 text-emerald-600 font-bold">○</td><td class="px-4 py-2.5 text-sky-600 font-semibold">○ 또는 ×</td><td class="px-4 py-2.5 text-xs text-slate-500">구운동 139-19, 139-62 (201~402호) 매월초 수도검침</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-xl">
+            <div><strong>가스 기록:</strong> 바코드 뒷자리 4개 + 사용량 <strong>검정색 부분만</strong> 기재</div>
+            <div><strong>전기 기록:</strong> 제조번호 전부 기재 + 해당번호 <strong>7 표시될 때 사진촬영</strong>, 소숫점 앞까지 기재</div>
+          </div>
+        </div>
+
+        <!-- Green Remodeling & 10-Year Wallpaper Calculator -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">15년 이상 퇴거세대 (그린리모델링) & 무보수/보수 접수</h3>
+            <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+              <li class="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">
+                <strong>매입년도 15년 이상:</strong> 건축 분야만 상세구분 <strong>[그린리모델링]</strong>으로 3건 분리 접수<br/>
+                ① 그린리모델링(단열·창호·현관문·주방가구·디지털도어락) ② 도배장판 ③ 건축기타(도장·타일·코킹)<br/>
+                ※ 기계·전기·통신 및 15년 미만 세대는 모두 상세구분 <strong>[퇴거세대]</strong>로 접수
+              </li>
+              <li><strong>무보수 세대:</strong> 도배장판/건축기타/기계/전기/통신 모두 × (비고: 건축 무보수세대)</li>
+              <li><strong>보수 세대 전기·통신:</strong> 사전작업(S/W·콘센트 제거) → 후속작업(원래대로 부착)</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">장기거주(10년 경과) 도배·장판 짐이동 지원 판별기</h3>
+            <p class="text-xs text-slate-500">기본조건(기초수급자) 충족 + 추가조건 3개 중 1개 이상 해당 시 지원 가능</p>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 cursor-pointer">
+                <input type="checkbox" id="cond-basic" class="w-4 h-4 accent-sky-600" />
+                <span><strong>[필수 기본조건]</strong> 기초생활수급자</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2 text-xs">
+                <label class="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="cond-extra w-4 h-4 accent-sky-600" />
+                  <span>장애인</span>
+                </label>
+                <label class="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="cond-extra w-4 h-4 accent-sky-600" />
+                  <span>65세 이상</span>
+                </label>
+                <label class="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="cond-extra w-4 h-4 accent-sky-600" />
+                  <span>18세 미만</span>
+                </label>
+              </div>
+              <div id="support-result" class="p-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-700">
+                조건을 선택하면 짐이동 지원 가능 여부와 COTIS 비고란 작성 안내가 표시됩니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SEASONAL & VACANCY -->
+      <section id="sec-seasonal" class="app-section hidden space-y-6">
+        <h2 class="text-xl font-bold text-slate-900">계절별 관리 (퇴수·충수·최소난방) & 공가 점검</h2>
+
+        <!-- Interactive Simulator -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-800">수도 유형 · 계절별 조치 빠른 판별기</h3>
+          <div class="flex flex-wrap gap-4 items-center">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">수도 구분:</span>
+              <button type="button" data-water="individual" class="water-btn tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold">개별 계량기 세대</button>
+              <button type="button" data-water="shared" class="water-btn tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">공용 수도 세대</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">계절:</span>
+              <button type="button" data-season="winter" class="season-btn tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold">겨울철 (11~2월)</button>
+              <button type="button" data-season="other" class="season-btn tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">봄·여름·가을</button>
+            </div>
+          </div>
+          <div id="seasonal-sim-result" class="p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-sky-900"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">겨울철 퇴수완료 세대 입주·청소 순서 & 충수 확인</h3>
+            <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1.5">
+              <div class="font-bold text-slate-800">겨울철 입주청소/입주 4단계:</div>
+              <div>① 업체요청(이관접수) 충수 완료 → ② LH 입주청소 실시 → ③ 가스개방(가스담당자 사전요청) → ④ 최소난방(10~12℃) 온도조절</div>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl text-xs space-y-1.5">
+              <div class="font-bold text-slate-800">충수 확인 3단계:</div>
+              <div>① 보일러 배관 연결 → ② 급수 OPEN(세대 현관문 입구 옆) → ③ 싱크대·화장실 수돗물 정상 출수 확인</div>
+              <div class="text-slate-500">※ 온도조절기 미작동 시 싱크대 아래 콘센트 전원 연결 확인</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">공가 점검 5단계 (월 2회)</h3>
+            <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700">
+              <li>현관문 디지털도어락 또는 일반도어락(열쇠) 잠금 여부 확인</li>
+              <li>창문 닫힘 점검 <span class="text-xs text-slate-500">(겨울 11~2월 닫음 / 기타 계절 약간 열어둠)</span></li>
+              <li>겨울철 강제퇴수 또는 충수(공용수도) 및 최소난방(12℃) 확인</li>
+              <li>냉난방기(에어컨) 개폐기 닫힘 확인 <span class="text-xs text-slate-500">(특히 로얄팰리스 등 오피스텔)</span></li>
+              <li>일괄점·소등 스위치 OFF 및 분전함 닫고 퇴실</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: BUILT-IN, REMOTES & COMPLAINTS Q&A -->
+      <section id="sec-complaints" class="app-section hidden space-y-6">
+        <h2 class="text-xl font-bold text-slate-900">빌트인 · 리모컨 · 보일러 · 민원 사례 Q&A</h2>
+
+        <!-- Built-in SMS & Rules -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">빌트인(에어컨 고장) 입주자 안내문자</h3>
+              <button type="button" id="copy-builtin-sms" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 문자 복사
+              </button>
+            </div>
+            <pre id="builtin-sms-text" class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-3.5 whitespace-pre-wrap text-slate-700 leading-relaxed font-sans">안녕하세요. 입주자님. LH 수원관리소 입니다. 다음의 절차로 에어컨 수리 진행해 주시면 됩니다.
+1) 꼭 제조업체에 직접 연락해서 수리 진행해 주세요.
+  (제출서류: 기사님 명함, 견적서, 수리 전·후 사진 각 1장, 입금 계좌번호 사본, 사업자등록증 사본 → 사진 찍어 문자 전송 요청)
+2) 수리 완료 후 정상 가동 확인되면 LH 수원관리사무소에서 입금 진행한다고 기사님께 말씀해 주세요.
+3) 수리 완료 즉시 LH 수원관리사무소(010-5532-4874)로 연락 주세요.
+※ 수리비용은 LH에서만 지급합니다. 입주자 개인이 선지급하면 청구 불가합니다. (단, 단순 A/S, 사용자 과실, 사용설명, 청소, 점검비용은 입주자 부담)</pre>
+            <div class="text-xs text-slate-600 space-y-1">
+              <div><strong>로얄팰리스 오피스텔 에어컨:</strong> 계약유형 무관 전체 → 유지보수(일상보수)</div>
+              <div><strong>기타 빌트인/건물(청년·고령 세대):</strong> 전문공사 → 관리소 처리 후 지출증빙 현금영수증(135-82-14276) 발행</div>
+              <div><strong>세탁기 수리불가 시:</strong> ① A/S 수리불가 의견서 → ② 동일용량 삼성/LG 최저가(사다리차·폐가전수거) → ③ 박성일 감독관 보고 → ④ 한미터보 구입</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">오피스텔 리모컨 · 보일러 · 도어락 기준</h3>
+            <div class="space-y-2 text-xs text-slate-700">
+              <div class="p-2.5 bg-slate-50 rounded-xl">
+                <strong>리모컨 구성:</strong><br/>
+                • 로얄 2·3차 (4개): TV리모컨(2차 셋톱박스 시 유선리모컨), FCU(흰색), 열교환기, 전동빨래건조대<br/>
+                • 로얄 4차 (4개): TV리모컨, FCU(흰색/검정색), 열교환기, 전동빨래건조대<br/>
+                • 동광뷰웰·에이스카운티포유 (1개): FCU(흰색/하늘색)
+              </div>
+              <div class="p-2.5 bg-slate-50 rounded-xl">
+                <strong>보일러 고장 구분:</strong><br/>
+                • 다가구 개별보일러: 본체/온도조절기 S/W → 전문공사(시공 3년 미도래 시 입주민 직접 제조사 신고 또는 콜센터 1670-8572), 단선 등 → 일상보수(기계)<br/>
+                • 오피스텔 지역난방: 일상보수(기계)
+              </div>
+              <div class="p-2.5 bg-slate-50 rounded-xl">
+                <strong>디지털도어락:</strong> 빌트인 품목 아님. 공공/그린리모델링·매입약정주택만 LH 보수(전문공사, 관리소 선지급 정산). 입주자 임의교체 시 퇴거 시 일반도어락 원상복구.
+              </div>
+              <div class="p-2.5 bg-slate-50 rounded-xl">
+                <strong>장치 구분:</strong> 월패드(5~15인치 방범·가전제어) / 비디오폰(영상+음성) / 인터폰(음성 전용)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaints Q&A Accordion -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-slate-800">주요 민원 사례 Q&A</h3>
+            <input id="qa-search" type="text" placeholder="민원 키워드 검색 (예: 전등, 스토퍼, 전기렌지, 수도요금)..." class="sm:w-72 px-3.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div id="qa-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: DUTY MANUAL -->
+      <section id="sec-duty" class="app-section hidden space-y-6">
+        <h2 class="text-xl font-bold text-slate-900">당직 근무 및 긴급대응 매뉴얼</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Duty SMS Generator -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-sm font-bold text-slate-800">당직 근무 보고 문자 생성기 (시작 10분 전)</h3>
+            <p class="text-xs text-slate-500">공용폰으로 LH 당직실(010-3821-8331)에 전송할 문자를 생성합니다.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">근무 날짜</label>
+                <input id="duty-date" type="date" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-slate-50" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">당직자 성명</label>
+                <input id="duty-name" type="text" placeholder="예: 홍길동" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-slate-50" />
+              </div>
+            </div>
+            <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+              <span id="duty-sms-preview" class="text-sm font-medium text-slate-800"></span>
+              <button type="button" id="copy-duty-sms" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> 복사
+              </button>
+            </div>
+          </div>
+
+          <!-- Emergency & Call Forwarding -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">착신전환 · 긴급보고 · 통화녹음</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-900">
+                <strong>긴급사항(사망·화재·침수):</strong> ① 유선보고 ② 보고서 작성<br/>
+                <strong>업체 긴급통보:</strong> 역류, 정전, 대형 누수 (경미한 건은 익일 팀 전달)
+              </li>
+              <li class="text-xs"><strong>착신전환 설정:</strong> U+모바일매니저 → 착신전환(통화·문자) 사용설정 → 활성화 (예: 010-8259-4874)</li>
+              <li class="text-xs"><strong>익일 테스트:</strong> 일요일 09시 개인전화(010-8870-1388)로 031-238-2332 발신 확인</li>
+              <li class="text-xs text-rose-700 font-medium">※ 공용폰 전원 OFF 금지! 출근 후 08:30경 김남기 대리 확인 후 착신전환 해제</li>
+              <li class="text-xs"><strong>열람/개방 문의:</strong> 주소 재확인 안내 → 미개방 시 출근일 확인 연락, 해당팀 문자통보 및 시설팀장 보고</li>
+              <li class="text-xs"><strong>통화녹음 확인:</strong> 공용폰 최근기록 → 우측상단(⁝) → 설정 → 통화 녹음 → 녹음한 통화</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">복사되었습니다.</span>
+  </div>
+
+  <script>
+    // Data Definitions (Grounded 100% in 업무참고자료(LH).hwp)
+    const cotisMappings = [
+      { title: '충수 요청', space: '거실', material: 'AL창호', type: '누수 / 기계', detail: '급수/급탕배관공사 → 충수요청' },
+      { title: '양변기 백시멘트 들뜸(흔들림)', space: '공용욕실(부부욕실)', material: '양변기', type: '고정불량 / 건축', detail: '경미보수 (관리소 백시멘트 처리 가능)' },
+      { title: '상수도 누수점검', space: '공동출입구', material: '계량기', type: '누수 / 기계', detail: '급수/급탕배관공사 (참조: 251014-41-02046)' },
+      { title: '수목 전지 (일조권 침해)', space: '녹지공간', material: '수목', type: '일조권 침해 / 조경', detail: '조경식재공사 (참조: 251015-41-01592)' },
+      { title: '난방계량기 작동불량', space: '주방', material: '온수분배기', type: '기계', detail: '분배기공사' },
+      { title: '공동현관문 로비폰 고장', space: '공동출입구', material: '로비폰', type: '통신', detail: '통신 분야 접수' },
+      { title: '단지 우수배관 막힘', space: '옥외', material: '우수배관', type: '누수 / 건축', detail: '우수배관공사' },
+      { title: '주차장내 콘센트 사용폐쇄', space: '경비실', material: '연결단자', type: '점검교체 / 전기', detail: '경미보수' },
+      { title: '공용계단 논슬립 설치', space: '지하주차장', material: '논슬립(계단)', type: '파손 / 건축', detail: '경미보수' },
+      { title: '주방 싱크대 막힘(분쇄기 철거)', space: '주방', material: '주방가구', type: '고정불량 / 건축', detail: '가구공사 (싱크배수통 설치; 분쇄기 수리는 자부담)' },
+      { title: '거실 아트월 내부 곰팡이', space: '거실', material: '도배지', type: '오염 / 건축', detail: '도배공사' },
+      { title: '공용욕실 하부장 개폐불량(경첩)', space: '공용욕실', material: '하부장', type: '건축', detail: '건축 공정' },
+      { title: '공용욕실 욕실장 탈부착', space: '공용욕실', material: '위생기구류', type: '기계', detail: '기계 공정' },
+      { title: '퇴거세대 전기/통신 전체', space: '퇴거전체', material: '전체', type: '점검 교체', detail: '퇴거세대 보수의뢰 (S/W·콘센트 탈부착)' },
+      { title: '퇴거세대 도배/장판/기타', space: '퇴거(부분)', material: '도배 장판 / 건축 기타', type: '점검 교체', detail: '거실·침실 도배, 욕실 코킹 등 (보수요청서 작성)' },
+      { title: '퇴거세대 렌지후드/위생도기', space: '퇴거(부분)', material: '렌지후드 / 위생도기', type: '점검 교체 / 기계', detail: '필터 오염, 양변기 백시멘트 탈락 (공문 이관)' }
+    ];
+
+    const checklists = {
+      movein: [
+        '보증금 당일 입금 여부 사전 확인 (행정팀, 10:30 이후 점검 권장)',
+        '입주민 도착 전 문 앞 대기 및 입주청소 미완료 시 양해 구하기',
+        '분전함 차단기 전체 올리고 점검 시작',
+        '계량기(가스·전기·수도) 검침 및 사진 촬영 → 계량기방 송부',
+        '점검표 순서대로 확인 (도배·장판·현관·주방·거실·발코니·침실·욕실·빌트인)',
+        '입주 및 퇴거시 세대점검표(입주자 3곳, 점검자 1곳) + 개인정보동의서 날인',
+        '입주안내문 설명 (도배 2년이내 노후없음, 공용공간 적치금지)',
+        '디지털도어락 비밀번호 변경 방법 안내 및 변경 조치 (스캔 불필요)'
+      ],
+      moveout: [
+        '퇴거 3~4일 전 입주민 통화 약속 (보증금 지급심사 연계 설명)',
+        '분전함 차단기 전체 올리고 점검 시작',
+        '계량기(가스·전기·수도) 검침 및 사진 촬영 → 계량기방 송부',
+        '퇴거 요청 7항목 확인 (도어락 건전지 신발장 서랍, 리모컨 반납, 냉장고/짐 비우기)',
+        '입주자 과실 여부 확인 및 원상복구 비용 기재 (예: 싱크대 훼손, 빌트인 임의제거)',
+        '세대점검표(3곳) + 개인정보동의서 서명 날인 (주말/공휴일은 사전 날인 필수)',
+        '복사기 스캔(서팀) 후 바탕화면(퇴거등록) 폴더 저장',
+        'COTIS 신퇴거세대 접수처리 (15년 이상은 건축만 그린리모델링 3건 분리)'
+      ]
+    };
+
+    const qaItems = [
+      { q: 'TV·냉장고는 되는데 거실·방 전등이 전부 안 들어와요.', a: '분전함의 전등 차단기가 올라가 있다면 현관 등의 "일괄점·소등 스위치" 버튼을 눌러 확인해 주세요.' },
+      { q: '로얄3차 작은방 콘센트 2구 2개가 작동하지 않아요.', a: '대기전력 차단 스위치가 꺼져 있어서 전기가 안 들어오는 경우입니다. 대기전력 스위치를 켜 주세요. (로얄3차 관리소 확인)' },
+      { q: '메인차단기(배선차단기) 불량으로 세대 전체가 정전되었어요.', a: '당직근무 중이라도 즉시 전력업체에 긴급보수를 요청하여 처리합니다.' },
+      { q: '현관문 고정 스토퍼(말발굽)가 고장났어요.', a: '현관문 스토퍼(말발굽)는 LH 서비스 항목이 아니므로 입주자가 직접 설치/교체해야 합니다.' },
+      { q: '입주자 사유로 청소를 요청합니다.', a: '입주자 사유 청소는 입주자 부담 사항으로 수용이 불가합니다.' },
+      { q: '로얄4차 410호 전기렌지 2구 중 1구가 고장났어요.', a: '빌트인 가전은 임대목적물이 아니므로 보수나 교체가 불가하며, 고장·A/S는 입주자가 직접 처리해야 합니다. (LH 비용 청구 불가)' },
+      { q: '로얄4차 501호 입주자가 빌트인(냉장고+상판)을 제거하고 세탁기를 설치했어요.', a: '퇴거 시 원상복구 확인 조치가 필요합니다.' },
+      { q: '로얄3차 1006호 양변기 물탱크 레버 불량으로 수도요금 221톤(333,360원)이 나왔어요.', a: '공가 점검 및 공사 기간 중 발생한 건으로 시공업체 부담 처리 대상입니다.' },
+      { q: '베란다 창문을 닫으면 저절로 다시 열려요.', a: '문짝 아래 홈에 끼우는 작은 쇠바퀴인 베란다 창문 "호차(戶車)" 조정이 필요합니다.' },
+      { q: '공용계단에 개인 물건을 적치해 두어도 되나요?', a: '소방법 위반입니다. 긴급상황 시 피난 불가로 소방서 현장조사 시 해당 입주자가 직접 소명해야 합니다.' },
+      { q: '개별 보일러실(다가구) 가스누출경보 차단장치가 작동불량이에요.', a: '현장 사진 촬영 및 첨부하여 보수 접수 진행합니다.' }
+    ];
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    // Clipboard helper with fallback
+    function copyText(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label || text} 복사됨`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label || text} 복사됨`);
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Navigation logic
+    function switchSection(secId) {
+      document.querySelectorAll('.app-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        btn.classList.add('text-slate-300');
+        if (btn.dataset.section === secId) {
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-300');
+        }
+      });
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    // Render COTIS table
+    function renderCotis(filter = '') {
+      const tbody = document.getElementById('cotis-table-body');
+      const kw = filter.trim().toLowerCase();
+      const filtered = cotisMappings.filter(r =>
+        !kw || Object.values(r).some(v => v.toLowerCase().includes(kw))
+      );
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">일치하는 COTIS 항목이 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-2.5 font-medium text-slate-800">${r.title}</td>
+          <td class="px-4 py-2.5 text-slate-600">${r.space}</td>
+          <td class="px-4 py-2.5 text-slate-600">${r.material}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-xs font-medium">${r.type}</span></td>
+          <td class="px-4 py-2.5 text-xs text-slate-600">${r.detail}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Checklist state (wrapped in try/catch)
+    let activeClTab = 'movein';
+    let clState = {};
+    try {
+      clState = JSON.parse(localStorage.getItem('lh_cl_state') || '{}');
+    } catch (e) { clState = {}; }
+
+    function saveClState() {
+      try { localStorage.setItem('lh_cl_state', JSON.stringify(clState)); } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const items = checklists[activeClTab];
+      const container = document.getElementById('cl-items');
+      let doneCount = 0;
+      container.innerHTML = items.map((text, idx) => {
+        const key = `${activeClTab}_${idx}`;
+        const checked = !!clState[key];
+        if (checked) doneCount++;
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
+            <input type="checkbox" data-cl-key="${key}" ${checked ? 'checked' : ''} class="cl-checkbox mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+            <span class="text-xs ${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${text}</span>
+          </label>
+        `;
+      }).join('');
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      document.getElementById('cl-progress-bar').style.width = pct + '%';
+      document.getElementById('cl-progress-text').textContent = `${doneCount} / ${items.length} 완료 (${pct}%)`;
+    }
+
+    // Render Q&A
+    function renderQA(filter = '') {
+      const kw = filter.trim().toLowerCase();
+      const filtered = qaItems.filter(item => !kw || item.q.toLowerCase().includes(kw) || item.a.toLowerCase().includes(kw));
+      const list = document.getElementById('qa-list');
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="text-center py-6 text-sm text-slate-400">검색된 민원 사례가 없습니다.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map((item, i) => `
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <button type="button" class="qa-toggle w-full px-4 py-3 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between gap-3 text-sm font-semibold text-slate-800">
+            <span>Q. ${item.q}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform"></i>
+          </button>
+          <div class="qa-body hidden px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-100 leading-relaxed">
+            <strong class="text-sky-700">조치:</strong> ${item.a}
+          </div>
+        </div>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Seasonal Simulator
+    let simWater = 'individual';
+    let simSeason = 'winter';
+    function updateSeasonalSim() {
+      const box = document.getElementById('seasonal-sim-result');
+      if (simSeason === 'winter') {
+        if (simWater === 'individual') {
+          box.innerHTML = '<strong>[겨울철 · 개별 계량기 세대]</strong><br/>• <strong>강제 퇴수작업: ○</strong> (현관옆 수도계량기 탈착, 양변기 물빼기, 보일러 배관탈착 물빼기)<br/>• <strong>최소난방: ×</strong> (퇴수 완료 세대는 난방 불필요)<br/>• <strong>입주 전 조치:</strong> 업체 이관 충수 완료 → 입주청소 → 가스개방 → 최소난방(12℃)';
+        } else {
+          box.innerHTML = '<strong>[겨울철 · 공용 수도 세대]</strong><br/>• <strong>강제 퇴수작업: ×</strong> (구운동 485, 498-7, 525, 532-6 등 리모델링 세대)<br/>• <strong>최소난방: ○</strong> (10~12℃ 유지 필수, 가스담당자에게 가스개방 사전 협조요청)<br/>• <strong>충수: ○</strong>';
+        }
+      } else {
+        box.innerHTML = `<strong>[봄·여름·가을 · ${simWater === 'individual' ? '개별' : '공용'} 수도 세대]</strong><br/>• <strong>충수: ○</strong> (입주시/입주예정시 요청)<br/>• <strong>퇴수: ×</strong> / <strong>최소난방: ×</strong><br/>• 공가 점검 시 창문 약간 열어 환기 유지`;
+      }
+    }
+
+    // Support condition checker
+    function updateSupportChecker() {
+      const basic = document.getElementById('cond-basic').checked;
+      const extras = Array.from(document.querySelectorAll('.cond-extra')).filter(el => el.checked).length;
+      const res = document.getElementById('support-result');
+      if (basic && extras >= 1) {
+        res.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        res.textContent = '지원 가능! COTIS 등록 시 비고란에 [기본조건(기초수급자) + 해당 추가조건]을 반드시 기입하세요.';
+      } else if (basic && extras === 0) {
+        res.className = 'p-3 rounded-xl text-xs font-medium bg-amber-50 border border-amber-200 text-amber-800';
+        res.textContent = '추가조건(장애인 / 65세 이상 / 18세 미만) 중 1개 이상 해당되어야 짐이동 지원이 가능합니다.';
+      } else {
+        res.className = 'p-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-700';
+        res.textContent = '기본조건(기초수급자) 미충족 시 공사 시행을 위한 개인 적치물 이동은 입주자 본인이 이행해야 합니다.';
+      }
+    }
+
+    // Duty SMS generator
+    function updateDutySms() {
+      const dVal = document.getElementById('duty-date').value;
+      const name = document.getElementById('duty-name').value.trim() || '○○○';
+      let dateStr = '6월 21일(토)';
+      if (dVal) {
+        const dt = new Date(dVal + 'T00:00:00');
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        dateStr = `${dt.getMonth() + 1}월 ${dt.getDate()}일(${days[dt.getDay()]})`;
+      }
+      document.getElementById('duty-sms-preview').textContent = `수원권 주거행복지원센터 ${dateStr} 당직자 ${name}입니다.`;
+    }
+
+    // Global Search Index
+    const searchIndex = [
+      { sec: 'contacts', title: '공용폰(서팀) / 공용차량 / 창고', desc: '010-5532-4874 / 231허 4692 / 구운동 515-8, 525(1층 현관입구)' },
+      { sec: 'contacts', title: 'LG전자 남수원관리소 / TV리모컨', desc: '031-233-3168 / TV리모컨 24,000원 영수증 첨부' },
+      { sec: 'contacts', title: '관리사무소 전화번호 (로얄2·3·4차, 동광뷰웰 등)', desc: '로얄2차 278-7307, 3차 278-6603, 4차 297-8850, 동광 227-0601' },
+      { sec: 'contacts', title: '공동현관/분전반/CCTV/물탱크실 비밀번호', desc: '구운동 967-2(9084#), 950-10(0815), 515-8(222/977), 538-9(776), 948-14(R 0815 R)' },
+      { sec: 'cotis', title: 'COTIS 안 열릴 때 해결법', desc: '설정-프로필-기본브라우저-페이지추가 http://cotis.lh.or.kr/main.jsp' },
+      { sec: 'cotis', title: '복사기 스캔 및 카톡 QR 로그인', desc: '스캔(하늘방향→서팀→퇴거등록), 프린터 Hp67CCD, 양면인쇄' },
+      { sec: 'move', title: '입주·퇴거 점검 유의사항 & 메일머지', desc: '09시 이후(당일입금 10:30 이후), Alt+M, 서명 3곳, 퇴거 스캔' },
+      { sec: 'move', title: '계량기 검침 기준 (가스·전기·수도)', desc: '오피스텔 검침없음, 전기 7표시 촬영, 가스 바코드 뒷4자리' },
+      { sec: 'move', title: '그린리모델링(15년 이상) & 장기거주 도배장판(10년)', desc: '15년이상 건축3건 분리, 기초수급자+장애인/65세/18세미만 짐이동 지원' },
+      { sec: 'seasonal', title: '겨울철 퇴수·충수·최소난방(12℃) & 공가점검', desc: '개별수도 퇴수, 공용수도 최소난방, 월2회 공가점검 5단계' },
+      { sec: 'complaints', title: '빌트인 에어컨/세탁기 수리 및 제출서류', desc: '사업자등록증 135-82-14276, 명함/견적/전후사진/계좌/사업자' },
+      { sec: 'complaints', title: '오피스텔 리모컨 및 개별/지역난방 보일러', desc: 'FCU, 열교환기, 빨래건조대, 콜센터 1670-8572' },
+      { sec: 'duty', title: '당직 보고 문자 & 착신전환(U+모바일매니저)', desc: '10분전 010-3821-8331 문자보고, 공용폰 OFF 금지, 김남기 대리 확인' }
+    ];
+
+    function runGlobalSearch(q) {
+      const resBox = document.getElementById('global-search-results');
+      const kw = q.trim().toLowerCase();
+      if (!kw) {
+        resBox.classList.add('hidden');
+        return;
+      }
+      const hits = [
+        ...searchIndex.filter(i => i.title.toLowerCase().includes(kw) || i.desc.toLowerCase().includes(kw)),
+        ...cotisMappings.filter(c => Object.values(c).some(v => v.toLowerCase().includes(kw))).map(c => ({ sec: 'cotis', title: `[COTIS] ${c.title}`, desc: `${c.space} > ${c.material} > ${c.type} (${c.detail})` })),
+        ...qaItems.filter(qa => qa.q.toLowerCase().includes(kw) || qa.a.toLowerCase().includes(kw)).map(qa => ({ sec: 'complaints', title: `[민원] ${qa.q}`, desc: qa.a }))
+      ];
+      if (hits.length === 0) {
+        resBox.innerHTML = '<div class="text-xs text-slate-400 py-2 text-center">검색 결과가 없습니다.</div>';
+      } else {
+        resBox.innerHTML = hits.slice(0, 10).map(h => `
+          <button type="button" data-jump="${h.sec}" class="search-hit w-full text-left p-2.5 rounded-lg hover:bg-sky-50 transition block border-b border-slate-100 last:border-0">
+            <div class="text-xs font-bold text-slate-800">${h.title}</div>
+            <div class="text-xs text-slate-500 truncate">${h.desc}</div>
+          </button>
+        `).join('');
+      }
+      resBox.classList.remove('hidden');
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Sidebar & Navigation
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.section));
+      });
+      document.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSection(btn.dataset.jump));
+      });
+
+      // Global copy buttons
+      document.addEventListener('click', e => {
+        const copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) copyText(copyBtn.dataset.copy, copyBtn.dataset.copy);
+
+        const jumpHit = e.target.closest('.search-hit');
+        if (jumpHit) {
+          switchSection(jumpHit.dataset.jump);
+          document.getElementById('global-search-results').classList.add('hidden');
+        }
+
+        const qaToggle = e.target.closest('.qa-toggle');
+        if (qaToggle) {
+          const body = qaToggle.nextElementSibling;
+          const icon = qaToggle.querySelector('svg');
+          body.classList.toggle('hidden');
+          if (icon) icon.style.transform = body.classList.contains('hidden') ? '' : 'rotate(180deg)';
+        }
+      });
+
+      // Password toggle
+      let pwVisible = false;
+      document.getElementById('toggle-pw-btn').addEventListener('click', function () {
+        pwVisible = !pwVisible;
+        document.querySelectorAll('.pw-val').forEach(el => {
+          el.textContent = pwVisible ? el.dataset.pw : '••••';
+        });
+        this.querySelector('span').textContent = pwVisible ? '비밀번호 가리기' : '비밀번호 전체 보기';
+      });
+
+      // Global search
+      const gsInput = document.getElementById('global-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      gsInput.addEventListener('input', e => {
+        clearBtn.classList.toggle('hidden', !e.target.value);
+        runGlobalSearch(e.target.value);
+      });
+      clearBtn.addEventListener('click', () => {
+        gsInput.value = '';
+        clearBtn.classList.add('hidden');
+        document.getElementById('global-search-results').classList.add('hidden');
+      });
+
+      // COTIS table
+      renderCotis();
+      document.getElementById('cotis-search').addEventListener('input', e => renderCotis(e.target.value));
+
+      // Checklists
+      renderChecklist();
+      document.querySelectorAll('.cl-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeClTab = btn.dataset.clTab;
+          document.querySelectorAll('.cl-tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('bg-slate-100', 'text-slate-700');
+          renderChecklist();
+        });
+      });
+      document.getElementById('cl-items').addEventListener('change', e => {
+        if (e.target.classList.contains('cl-checkbox')) {
+          clState[e.target.dataset.clKey] = e.target.checked;
+          saveClState();
+          renderChecklist();
+        }
+      });
+      document.getElementById('reset-cl-btn').addEventListener('click', () => {
+        checklists[activeClTab].forEach((_, idx) => delete clState[`${activeClTab}_${idx}`]);
+        saveClState();
+        renderChecklist();
+        showToast('체크리스트가 초기화되었습니다.');
+      });
+
+      // SMS copy buttons
+      document.getElementById('copy-moveout-sms').addEventListener('click', () => {
+        copyText(document.getElementById('moveout-sms-text').textContent, '퇴거 안내문자');
+      });
+      document.getElementById('copy-builtin-sms').addEventListener('click', () => {
+        copyText(document.getElementById('builtin-sms-text').textContent, '빌트인 안내문자');
+      });
+
+      // Support checker
+      document.getElementById('cond-basic').addEventListener('change', updateSupportChecker);
+      document.querySelectorAll('.cond-extra').forEach(el => el.addEventListener('change', updateSupportChecker));
+
+      // Seasonal simulator
+      document.querySelectorAll('.water-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simWater = btn.dataset.water;
+          document.querySelectorAll('.water-btn').forEach(b => { b.classList.remove('active'); b.classList.add('bg-slate-100', 'text-slate-700'); });
+          btn.classList.add('active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
+          updateSeasonalSim();
+        });
+      });
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simSeason = btn.dataset.season;
+          document.querySelectorAll('.season-btn').forEach(b => { b.classList.remove('active'); b.classList.add('bg-slate-100', 'text-slate-700'); });
+          btn.classList.add('active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
+          updateSeasonalSim();
+        });
+      });
+      updateSeasonalSim();
+
+      // Q&A
+      renderQA();
+      document.getElementById('qa-search').addEventListener('input', e => renderQA(e.target.value));
+
+      // Duty SMS
+      const today = new Date();
+      document.getElementById('duty-date').value = today.toISOString().split('T')[0];
+      updateDutySms();
+      document.getElementById('duty-date').addEventListener('input', updateDutySms);
+      document.getElementById('duty-name').addEventListener('input', updateDutySms);
+      document.getElementById('copy-duty-sms').addEventListener('click', () => {
+        copyText(document.getElementById('duty-sms-preview').textContent, '당직 보고 문자');
+      });
+
+      // Charts
+      if (window.Chart) {
+        new Chart(document.getElementById('vacancyChart'), {
+          type: 'bar',
+          data: {
+            labels: ['다가구주택', '오피스텔·아파트'],
+            datasets: [
+              { label: '입주 세대', data: [318 - 83, 342 - 88], backgroundColor: '#0284c7', borderRadius: 6 },
+              { label: '공가 세대', data: [83, 88], backgroundColor: '#f43f5e', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } },
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+
+        new Chart(document.getElementById('complexChart'), {
+          type: 'doughnut',
+          data: {
+            labels: ['로얄3차 (121)', '동광뷰웰 (85)', '로얄4차 (63)', '로얄2차 (59)', '에이스카운티포유 (8)', '아파트 3개단지 (6)'],
+            datasets: [{
+              data: [121, 85, 63, 59, 8, 6],
+              backgroundColor: ['#0284c7', '#0ea5e9', '#38bdf8', '#10b981', '#f59e0b', '#6366f1']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
