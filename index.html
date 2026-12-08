@@ -14,6 +14,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
     body {
@@ -82,6 +84,10 @@
       <button type="button" data-section="buildings" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
         <i data-lucide="building" class="w-4 h-4"></i>
         <span>임대차·코티스 대장</span>
+      </button>
+      <button type="button" data-section="map" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>
+        <span>관할 지번 지도</span>
       </button>
       <button type="button" data-section="cotis" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
         <i data-lucide="monitor-check" class="w-4 h-4"></i>
@@ -546,6 +552,58 @@
               </thead>
               <tbody id="bld-table-body" class="divide-y divide-slate-100"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2.8: SEOTEAM MANAGED LOTS MAP -->
+      <section id="sec-map" class="app-section hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">서팀 관할 지번 지도 (구운·당수·금곡·입북)</h2>
+            <p class="text-sm text-slate-500">4개 동 관리세대 지번 위치 · 공가 현황 · 공동현관 비번 · GPS 근접 반경 통합 지도</p>
+          </div>
+          <button type="button" id="map-geocode-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition w-fit">
+            <i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-sky-400"></i>
+            관할 지번 주소 좌표 자동 동기화
+          </button>
+        </div>
+
+        <div id="map-geocode-status" class="hidden text-xs text-sky-800 bg-sky-50 border border-sky-200 rounded-xl px-3.5 py-2"></div>
+
+        <!-- Map Filters -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-map-dong="all" class="map-dong-btn tab-btn active px-3 py-1 rounded-lg text-xs font-semibold">전체 (4개동)</button>
+              <button type="button" data-map-dong="구운동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">구운동</button>
+              <button type="button" data-map-dong="금곡동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">금곡동</button>
+              <button type="button" data-map-dong="당수동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">당수동</button>
+              <button type="button" data-map-dong="입북동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">입북동</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="map-vacant-only" class="w-4 h-4 accent-rose-600" />
+              <span>공가 보유 지번만 표시</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 rounded-xl overflow-hidden border border-slate-200 relative">
+              <div id="seoteam-map" style="height: 460px; width: 100%; z-index: 1;"></div>
+            </div>
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col" style="height: 460px;">
+              <div class="text-xs font-bold text-slate-800 mb-2 flex items-center justify-between">
+                <span>지번 목록 (<span id="map-list-count">0</span>건)</span>
+                <span class="text-[11px] font-normal text-slate-500">클릭 시 지도 이동</span>
+              </div>
+              <input id="map-list-search" type="text" placeholder="지번·건물명 검색..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <div id="map-building-list" class="flex-1 overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-500">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> 공가 있음</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-600 inline-block"></span> 만실 (공가 0)</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> 실측/동기화 정밀 좌표 (미동기화 지번은 동 기준점 주변 링으로 표시)</span>
           </div>
         </div>
       </section>
@@ -1369,6 +1427,9 @@
           btn.classList.remove('text-slate-300');
         }
       });
+      if (secId === 'map' && window._initOrRefreshMap) {
+        setTimeout(() => window._initOrRefreshMap(), 80);
+      }
       closeMobileSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2358,6 +2419,191 @@
         a.click();
         document.body.removeChild(a);
         showToast('앱 아이콘 PNG가 저장되었습니다.');
+      });
+
+      // Seoteam Managed Lots Map (Leaflet + ArcGIS MapServer Tiles)
+      const dongAnchors = {
+        '구운동': [37.2787548, 126.9758408],
+        '금곡동': [37.27371057, 126.9533469],
+        '당수동': [37.29084167, 126.9408854],
+        '입북동': [37.29928707, 126.9522119]
+      };
+      // Seed known exact lot coordinates from verified public data
+      if (!savedCoords['입북동 814_exact']) {
+        savedCoords['입북동 814_exact'] = { lat: 37.29991696, lng: 126.9541915 };
+      }
+
+      const seoteamLots = suwonBuildings.filter(b => ['구운동', '당수동', '금곡동', '입북동'].includes(b.dg));
+      let leafletMap = null;
+      let mapMarkersLayer = null;
+      let userGpsLayer = null;
+      let activeMapDong = 'all';
+
+      function getBuildingCoord(b, idxInDong) {
+        const bareJibun = b.jb.replace(b.dg, '').trim();
+        // Check guunDongPasscodes savedCoords first
+        const pcMatch = guunDongPasscodes.find(p => '구운동 ' + p.jibun === b.jb);
+        if (pcMatch && savedCoords[pcMatch.jibun + '_' + pcMatch.no]) {
+          return { ...savedCoords[pcMatch.jibun + '_' + pcMatch.no], exact: true };
+        }
+        if (savedCoords[b.jb + '_exact']) {
+          return { ...savedCoords[b.jb + '_exact'], exact: true };
+        }
+        if (savedCoords[b.jb + '_' + b.ct]) {
+          return { ...savedCoords[b.jb + '_' + b.ct], exact: true };
+        }
+        // Fallback: spiral ring around grounded dong anchor so every lot is clickable & non-overlapping
+        const anchor = dongAnchors[b.dg] || [37.2787548, 126.9758408];
+        const angle = (idxInDong * 137.5) * (Math.PI / 180);
+        const rDeg = 0.0012 + (idxInDong % 6) * 0.00055;
+        return {
+          lat: anchor[0] + Math.sin(angle) * rDeg * 0.85,
+          lng: anchor[1] + Math.cos(angle) * rDeg * 1.05,
+          exact: false
+        };
+      }
+
+      function renderSeoteamMap() {
+        if (!leafletMap || !window.L) return;
+        mapMarkersLayer.clearLayers();
+        const vacantOnly = document.getElementById('map-vacant-only').checked;
+        const kw = (document.getElementById('map-list-search').value || '').trim().toLowerCase();
+
+        const filtered = seoteamLots.filter(b => {
+          if (activeMapDong !== 'all' && b.dg !== activeMapDong) return false;
+          if (vacantOnly && b.v === 0) return false;
+          if (kw && !b.jb.toLowerCase().includes(kw) && !b.rd.toLowerCase().includes(kw) && !b.ct.toLowerCase().includes(kw)) return false;
+          return true;
+        });
+
+        document.getElementById('map-list-count').textContent = filtered.length;
+        const listBox = document.getElementById('map-building-list');
+        const dongCounters = {};
+        const listHtml = [];
+
+        filtered.forEach(b => {
+          dongCounters[b.dg] = (dongCounters[b.dg] || 0) + 1;
+          const coord = getBuildingCoord(b, dongCounters[b.dg]);
+          const pc = guunDongPasscodes.find(p => '구운동 ' + p.jibun === b.jb);
+          const color = b.v > 0 ? '#e11d48' : '#0284c7';
+          const marker = L.circleMarker([coord.lat, coord.lng], {
+            radius: b.v > 0 ? 9 : 7,
+            color: coord.exact ? '#059669' : '#ffffff',
+            weight: coord.exact ? 3 : 2,
+            fillColor: color,
+            fillOpacity: 0.9
+          });
+
+          const pwBlock = pc
+            ? `<div style="margin-top:6px;padding:6px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:11px;">
+                <div><strong>공동현관:</strong> <span style="font-family:monospace;color:#047857;font-weight:700;">${pc.frontPw}</span></div>
+                <div><strong>공가세대:</strong> <span style="font-family:monospace;">${pc.unitPw}</span></div>
+               </div>`
+            : '';
+          const popupHtml = `
+            <div style="min-width:200px;font-family:sans-serif;font-size:12px;line-height:1.45;">
+              <div style="font-weight:700;font-size:13px;color:#0f172a;">${b.jb} <span style="color:#0284c7;">[${b.c}]</span></div>
+              <div style="color:#64748b;font-size:11px;margin-bottom:4px;">${b.rd}</div>
+              <div>코티스: <strong>${b.ct}</strong> · 매입: ${b.y}년</div>
+              <div>세대: <strong>${b.t}</strong> (공가 <strong style="color:${b.v > 0 ? '#e11d48' : '#64748b'};">${b.v}</strong>)</div>
+              <div style="font-size:10px;color:${coord.exact ? '#059669' : '#d97706'};margin-top:3px;">${coord.exact ? '● 정밀 좌표 등록됨' : '○ 동 기준점 배치 (동기화 필요)'}</div>
+              ${pwBlock}
+            </div>
+          `;
+          marker.bindPopup(popupHtml);
+          marker.addTo(mapMarkersLayer);
+
+          listHtml.push(`
+            <button type="button" data-lat="${coord.lat}" data-lng="${coord.lng}" class="map-lot-item w-full text-left p-2 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 transition text-xs">
+              <div class="flex items-center justify-between font-bold text-slate-900">
+                <span>${b.jb}</span>
+                <span class="${b.v > 0 ? 'text-rose-600' : 'text-slate-400'}">${b.v > 0 ? '공가 ' + b.v : '만실'}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 truncate">${b.rd}</div>
+              <div class="text-[10px] text-slate-400">코티스 ${b.ct} · ${b.c} ${pc ? '· 비번 ' + pc.frontPw : ''}</div>
+            </button>
+          `);
+        });
+
+        listBox.innerHTML = listHtml.length ? listHtml.join('') : '<div class="text-xs text-slate-400 text-center py-4">표시할 지번이 없습니다.</div>';
+        if (userGpsLayer && currentPos) {
+          userGpsLayer.clearLayers();
+          L.circleMarker([currentPos.lat, currentPos.lng], { radius: 8, color: '#ffffff', weight: 2, fillColor: '#10b981', fillOpacity: 1 }).bindPopup('내 현재 위치').addTo(userGpsLayer);
+        }
+      }
+
+      window._initOrRefreshMap = function () {
+        if (!window.L) return;
+        if (!leafletMap) {
+          leafletMap = L.map('seoteam-map').setView([37.282, 126.958], 13);
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 18
+          }).addTo(leafletMap);
+          mapMarkersLayer = L.layerGroup().addTo(leafletMap);
+          userGpsLayer = L.layerGroup().addTo(leafletMap);
+          renderSeoteamMap();
+        }
+        leafletMap.invalidateSize();
+      };
+
+      document.querySelectorAll('.map-dong-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeMapDong = btn.dataset.mapDong;
+          document.querySelectorAll('.map-dong-btn').forEach(b => { b.classList.remove('active'); b.classList.add('bg-slate-100', 'text-slate-700'); });
+          btn.classList.add('active'); btn.classList.remove('bg-slate-100', 'text-slate-700');
+          renderSeoteamMap();
+          if (leafletMap && activeMapDong !== 'all' && dongAnchors[activeMapDong]) {
+            leafletMap.flyTo(dongAnchors[activeMapDong], 15);
+          } else if (leafletMap && activeMapDong === 'all') {
+            leafletMap.flyTo([37.282, 126.958], 13);
+          }
+        });
+      });
+      document.getElementById('map-vacant-only').addEventListener('change', renderSeoteamMap);
+      document.getElementById('map-list-search').addEventListener('input', renderSeoteamMap);
+      document.addEventListener('click', e => {
+        const lotBtn = e.target.closest('.map-lot-item');
+        if (lotBtn && leafletMap) {
+          const lat = parseFloat(lotBtn.dataset.lat);
+          const lng = parseFloat(lotBtn.dataset.lng);
+          leafletMap.flyTo([lat, lng], 17);
+          mapMarkersLayer.eachLayer(layer => {
+            const ll = layer.getLatLng();
+            if (Math.abs(ll.lat - lat) < 0.00001 && Math.abs(ll.lng - lng) < 0.00001) {
+              layer.openPopup();
+            }
+          });
+        }
+      });
+
+      document.getElementById('map-geocode-btn').addEventListener('click', async function () {
+        const statusEl = document.getElementById('map-geocode-status');
+        statusEl.classList.remove('hidden');
+        this.disabled = true;
+        let ok = 0;
+        for (let i = 0; i < seoteamLots.length; i++) {
+          const b = seoteamLots[i];
+          const key = b.jb + '_' + b.ct;
+          if (savedCoords[key] || savedCoords[b.jb + '_exact']) { ok++; continue; }
+          statusEl.textContent = `관할 지번 좌표 동기화 중... (${i + 1} / ${seoteamLots.length}) - ${b.jb}`;
+          try {
+            const q = encodeURIComponent(`경기도 수원시 권선구 ${b.jb}`);
+            const resp = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
+            if (resp.ok) {
+              const d = await resp.json();
+              if (d && d.length > 0) {
+                savedCoords[key] = { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon) };
+                ok++;
+                persistCoords();
+              }
+            }
+          } catch (err) {}
+          await new Promise(res => setTimeout(res, 300));
+        }
+        renderSeoteamMap();
+        statusEl.textContent = `동기화 완료: ${ok} / ${seoteamLots.length}개 지번 정밀 좌표 반영됨`;
+        this.disabled = false;
       });
 
       // Charts (Updated to 2026.11.25)
