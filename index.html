@@ -89,6 +89,10 @@
         <i data-lucide="map-pin" class="w-4 h-4"></i>
         <span>관할 지번 지도</span>
       </button>
+      <button type="button" data-section="route" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
+        <i data-lucide="route" class="w-4 h-4"></i>
+        <span>고지서 배포 순서</span>
+      </button>
       <button type="button" data-section="cotis" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 transition">
         <i data-lucide="monitor-check" class="w-4 h-4"></i>
         <span>COTIS·문서·전산</span>
@@ -581,10 +585,16 @@
               <button type="button" data-map-dong="당수동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">당수동</button>
               <button type="button" data-map-dong="입북동" class="map-dong-btn tab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">입북동</button>
             </div>
-            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
-              <input type="checkbox" id="map-vacant-only" class="w-4 h-4 accent-rose-600" />
-              <span>공가 보유 지번만 표시</span>
-            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+                <input type="checkbox" id="map-route-line" class="w-4 h-4 accent-indigo-600" />
+                <span>고지서 배포 동선(1→29) 표시</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+                <input type="checkbox" id="map-vacant-only" class="w-4 h-4 accent-rose-600" />
+                <span>공가 보유 지번만 표시</span>
+              </label>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -606,6 +616,32 @@
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> 실측/동기화 정밀 좌표 (미동기화 지번은 동 기준점 주변 링으로 표시)</span>
           </div>
         </div>
+      </section>
+
+      <!-- SECTION 2.9: BILL DELIVERY ROUTE (29 STOPS) -->
+      <section id="sec-route" class="app-section hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">고지서 배포 순서 (당수동 230-2 → 구운동 934-9)</h2>
+            <p class="text-sm text-slate-500">현장 수기 동선 기준 총 29개소 · 각 지번의 공동현관 비밀번호·코티스·공가 정보 자동 연동</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="route-show-map-btn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">지도에서 동선 보기</button>
+            <button type="button" id="route-reset-btn" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">진행 초기화</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+            <span id="route-progress-text">0 / 29개소 배포 완료 (0%)</span>
+            <span class="text-slate-400">체크 상태 자동 저장</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="route-progress-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="route-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
 
       <!-- SECTION 3: COTIS & OFFICE IT -->
@@ -2134,6 +2170,10 @@
           return `<strong>그린리모델링 & 장기거주 도배장판</strong><br/>• 15년 이상 퇴거: 건축만 [그린리모델링] 3건 분리 접수<br/>• 10년 장기거주 짐이동 지원: 기초수급자(필수) + 장애인/65세이상/18세미만 중 1개`;
         }
 
+        if (ql.includes('고지서') || ql.includes('배포순서') || ql.includes('배포')) {
+          return `<strong>고지서 배포 순서 (총 29개소)</strong><br/>1. 당수동 230-2 → 2. 구운동 303-1 → 3. 139-19 → 4. 139-62 → 5. 534-12 → 6. 536-5 → 7. 521-9 → 8. 525 → 9. 538-8 → 10. 538-9 → 11. 515-6 → 12. 515-8 → 13. 514-10 → 14. 498-7 → 15. 495-5 → 16. 493-8 → 17. 491-5 → 18. 485 → 19. 947-14 → 20. 948-8 → 21. 948-11 → 22. 948-14 → 23. 949-14 → 24. 950-6 B동 → 25. 950-6 A동 → 26. 950-10 → 27. 955-2 → 28. 931-9 → 29. 구운동 934-9<br/><span class="text-[11px] text-indigo-700">※ 좌측 [고지서 배포 순서] 탭에서 체크리스트와 비번을 함께 확인하세요.</span>`;
+        }
+
         // 6. Fallback to Q&A search
         const qaHit = qaItems.find(item => item.q.toLowerCase().includes(q.toLowerCase()) || item.a.toLowerCase().includes(q.toLowerCase()));
         if (qaHit) {
@@ -2604,6 +2644,140 @@
         renderSeoteamMap();
         statusEl.textContent = `동기화 완료: ${ok} / ${seoteamLots.length}개 지번 정밀 좌표 반영됨`;
         this.disabled = false;
+      });
+
+      // Bill Delivery Route (29 Stops: 당수동 230-2 -> 구운동 303-1 -> ... -> 구운동 934-9)
+      const billDeliveryRoute = [
+        { order: 1, jb: '당수동 230-2', label: '당수동 230-2' },
+        { order: 2, jb: '구운동 303-1', label: '구운동 303-1 (대명 하이빌)' },
+        { order: 3, jb: '구운동 139-19', label: '구운동 139-19 (구운빌 나동)' },
+        { order: 4, jb: '구운동 139-62', label: '구운동 139-62 (구운빌 다동)' },
+        { order: 5, jb: '구운동 534-12', label: '구운동 534-12' },
+        { order: 6, jb: '구운동 536-5', label: '구운동 536-5' },
+        { order: 7, jb: '구운동 521-9', label: '구운동 521-9 (엘리시아)' },
+        { order: 8, jb: '구운동 525', label: '구운동 525' },
+        { order: 9, jb: '구운동 538-8', label: '구운동 538-8' },
+        { order: 10, jb: '구운동 538-9', label: '구운동 538-9' },
+        { order: 11, jb: '구운동 515-6', label: '구운동 515-6' },
+        { order: 12, jb: '구운동 515-8', label: '구운동 515-8' },
+        { order: 13, jb: '구운동 514-10', label: '구운동 514-10 (카카오 하임)' },
+        { order: 14, jb: '구운동 498-7', label: '구운동 498-7' },
+        { order: 15, jb: '구운동 495-5', label: '구운동 495-5' },
+        { order: 16, jb: '구운동 493-8', label: '구운동 493-8' },
+        { order: 17, jb: '구운동 491-5', label: '구운동 491-5' },
+        { order: 18, jb: '구운동 485', label: '구운동 485' },
+        { order: 19, jb: '구운동 947-14', label: '구운동 947-14' },
+        { order: 20, jb: '구운동 948-8', label: '구운동 948-8' },
+        { order: 21, jb: '구운동 948-11', label: '구운동 948-11 (경성빌리지)' },
+        { order: 22, jb: '구운동 948-14', label: '구운동 948-14' },
+        { order: 23, jb: '구운동 949-14', label: '구운동 949-14' },
+        { order: 24, jb: '구운동 950-6', label: '구운동 950-6 B동 (구운 하이츠 B동)', subName: '구운 하이츠 B동' },
+        { order: 25, jb: '구운동 950-6', label: '구운동 950-6 A동 (구운 하이츠 A동)', subName: '구운 하이츠 A동' },
+        { order: 26, jb: '구운동 950-10', label: '구운동 950-10 (구운 하이츠 C동)' },
+        { order: 27, jb: '구운동 955-2', label: '구운동 955-2' },
+        { order: 28, jb: '구운동 931-9', label: '구운동 931-9' },
+        { order: 29, jb: '구운동 934-9', label: '구운동 934-9 (퓨전빌)' }
+      ];
+
+      let routeDone = {};
+      try { routeDone = JSON.parse(localStorage.getItem('lh_bill_route_done') || '{}'); } catch (e) { routeDone = {}; }
+
+      function renderBillRoute() {
+        const container = document.getElementById('route-list');
+        if (!container) return;
+        let doneCount = 0;
+        container.innerHTML = billDeliveryRoute.map(stop => {
+          const isDone = !!routeDone[stop.order];
+          if (isDone) doneCount++;
+          const pc = stop.subName
+            ? guunDongPasscodes.find(p => '구운동 ' + p.jibun === stop.jb && p.name === stop.subName)
+            : guunDongPasscodes.find(p => '구운동 ' + p.jibun === stop.jb);
+          const bld = suwonBuildings.find(b => b.jb === stop.jb);
+          const copyPw = pc && pc.frontPw !== '(수동/열쇠)' ? pc.frontPw : '';
+
+          return `
+            <div class="p-3.5 rounded-2xl border ${isDone ? 'bg-indigo-50/60 border-indigo-200' : 'bg-white border-slate-200'} shadow-sm flex items-start gap-3 transition">
+              <label class="flex items-center gap-2.5 cursor-pointer shrink-0 pt-0.5">
+                <input type="checkbox" data-route-order="${stop.order}" ${isDone ? 'checked' : ''} class="route-chk w-4 h-4 accent-indigo-600" />
+                <span class="w-7 h-7 rounded-full ${isDone ? 'bg-indigo-600 text-white' : 'bg-slate-900 text-white'} text-xs font-bold flex items-center justify-center">${stop.order}</span>
+              </label>
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="font-bold text-sm ${isDone ? 'line-through text-slate-400' : 'text-slate-900'}">${stop.label}</div>
+                <div class="text-xs text-slate-500 truncate">${bld ? bld.rd : (pc ? pc.addr : '당수동 관리세대')}</div>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  ${pc ? `<span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold">현관: <span class="font-mono">${pc.frontPw}</span></span>` : ''}
+                  ${pc ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">공가: <span class="font-mono">${pc.unitPw}</span></span>` : ''}
+                  ${bld ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">코티스 ${bld.ct} · ${bld.t}세대(공가 ${bld.v})</span>` : ''}
+                </div>
+                <div class="pt-1 flex items-center gap-2">
+                  ${copyPw ? `<button type="button" data-copy="${copyPw}" class="copy-btn text-[11px] text-sky-700 hover:underline font-medium">비번 복사</button>` : ''}
+                  <button type="button" data-route-jump="${stop.jb}" class="route-jump-btn text-[11px] text-indigo-700 hover:underline font-medium">지도에서 보기</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const pct = Math.round((doneCount / billDeliveryRoute.length) * 100);
+        document.getElementById('route-progress-bar').style.width = pct + '%';
+        document.getElementById('route-progress-text').textContent = `${doneCount} / ${billDeliveryRoute.length}개소 배포 완료 (${pct}%)`;
+      }
+      renderBillRoute();
+
+      document.getElementById('route-list').addEventListener('change', e => {
+        if (e.target.classList.contains('route-chk')) {
+          routeDone[e.target.dataset.routeOrder] = e.target.checked;
+          try { localStorage.setItem('lh_bill_route_done', JSON.stringify(routeDone)); } catch (err) {}
+          renderBillRoute();
+        }
+      });
+      document.getElementById('route-reset-btn').addEventListener('click', () => {
+        routeDone = {};
+        try { localStorage.setItem('lh_bill_route_done', '{}'); } catch (err) {}
+        renderBillRoute();
+        showToast('고지서 배포 진행률이 초기화되었습니다.');
+      });
+      document.getElementById('route-show-map-btn').addEventListener('click', () => {
+        document.getElementById('map-route-line').checked = true;
+        switchSection('map');
+        setTimeout(() => { if (window._renderRoutePolyline) window._renderRoutePolyline(); }, 150);
+      });
+      document.addEventListener('click', e => {
+        const jbtn = e.target.closest('.route-jump-btn');
+        if (!jbtn) return;
+        const jb = jbtn.dataset.routeJump;
+        switchSection('map');
+        setTimeout(() => {
+          document.getElementById('map-list-search').value = jb;
+          renderSeoteamMap();
+          const firstItem = document.querySelector('.map-lot-item');
+          if (firstItem) firstItem.click();
+        }, 160);
+      });
+
+      // Route Polyline overlay on Leaflet Map
+      let routeLineLayer = null;
+      window._renderRoutePolyline = function () {
+        if (!leafletMap || !window.L) return;
+        if (!routeLineLayer) routeLineLayer = L.layerGroup().addTo(leafletMap);
+        routeLineLayer.clearLayers();
+        if (!document.getElementById('map-route-line').checked) return;
+
+        const pts = [];
+        const dongCounters = {};
+        billDeliveryRoute.forEach(stop => {
+          const b = seoteamLots.find(x => x.jb === stop.jb);
+          if (!b) return;
+          dongCounters[b.dg] = (dongCounters[b.dg] || 0) + 1;
+          const c = getBuildingCoord(b, dongCounters[b.dg]);
+          pts.push([c.lat, c.lng]);
+        });
+        if (pts.length > 1) {
+          L.polyline(pts, { color: '#4f46e5', weight: 3, dashArray: '6, 6', opacity: 0.85 }).addTo(routeLineLayer);
+        }
+      };
+      document.getElementById('map-route-line').addEventListener('change', () => {
+        if (window._renderRoutePolyline) window._renderRoutePolyline();
       });
 
       // Charts (Updated to 2026.11.25)
